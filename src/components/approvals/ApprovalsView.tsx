@@ -6,10 +6,7 @@ import {
   CheckCircle2,
   XCircle,
   Edit3,
-  ExternalLink,
   ShieldCheck,
-  Clock,
-  Sparkles,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -57,14 +54,13 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
     <div id="approvals-view-container" className="space-y-6 animate-fade-in max-w-4xl mx-auto">
       {/* Header */}
       <div>
-        <div className="flex items-center gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#B33A3A]/15 text-[#B33A3A]">
-            Safety First
-          </span>
-          <span className="text-xs text-[#1A2332]/60 font-semibold">
-            Human OK Required
-          </span>
-        </div>
+        {pendingApprovals.length > 0 && (
+          <div className="flex items-center gap-2 mb-1">
+            <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#B33A3A]/15 text-[#B33A3A]">
+              Human OK Required
+            </span>
+          </div>
+        )}
         <h1 className="text-2xl sm:text-3xl font-heading text-[#1A2332] tracking-tight mt-1">
           Things Waiting for Your OK
         </h1>
@@ -83,7 +79,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
               <div
                 key={appr.id}
                 id={`approval-card-${appr.id}`}
-                className="bg-[#FFFFFF] border-2 border-[#B33A3A]/30 rounded-3xl p-6 sm:p-7 shadow-md space-y-5"
+                className="bg-[#FFFFFF] border-2 border-[#B33A3A]/30 rounded-3xl p-6 sm:p-7 shadow-xs space-y-5"
               >
                 {/* Top status */}
                 <div className="flex items-start justify-between gap-4">
@@ -93,7 +89,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
                     </div>
                     <div>
                       <div className="text-xs font-bold uppercase tracking-wider text-[#B33A3A] mb-0.5">
-                        KIVO WANTS TO
+                        KIVO wants to
                       </div>
                       <h3 className="text-lg sm:text-xl font-bold text-[#1A2332] leading-snug">
                         {appr.title}
@@ -114,8 +110,8 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
 
                 {/* Message / Payload Preview */}
                 <div className="space-y-2">
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#1A2332]/60 flex items-center justify-between">
-                    <span>What KIVO will post / do:</span>
+                  <div className="text-xs font-bold text-[#1A2332]/60 flex items-center justify-between">
+                    <span>What KIVO will post or do:</span>
                     <span className="text-[11px] font-mono text-[#1A2332]/50">
                       Target: {appr.actionPayload?.target || 'External Gateway'}
                     </span>
@@ -138,7 +134,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
                         </button>
                         <button
                           onClick={() => handleSaveAndApprove(appr.id)}
-                          className="px-5 py-2 text-xs font-bold bg-[#2BB673] hover:bg-[#249E63] text-[#1A2332] rounded-xl shadow-sm cursor-pointer"
+                          className="px-5 py-2.5 text-xs font-bold bg-[#2BB673] hover:bg-[#249E63] text-[#1A2332] rounded-xl shadow-xs cursor-pointer"
                         >
                           Save Changes & Approve
                         </button>
@@ -154,7 +150,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
                 {/* Why KIVO wants this */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div className="p-3.5 bg-[#F5EDE3] rounded-xl border border-[#E8E0D5]">
-                    <span className="font-bold text-[#1A2332]/60 uppercase tracking-wider text-[10px] block mb-1">
+                    <span className="font-bold text-[#1A2332]/60 text-[11px] block mb-1">
                       Why KIVO asks:
                     </span>
                     <p className="text-[#1A2332] leading-relaxed font-medium">
@@ -163,7 +159,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
                   </div>
 
                   <div className="p-3.5 bg-[#F5EDE3] rounded-xl border border-[#E8E0D5]">
-                    <span className="font-bold text-[#1A2332]/60 uppercase tracking-wider text-[10px] block mb-1">
+                    <span className="font-bold text-[#1A2332]/60 text-[11px] block mb-1">
                       Originating plan:
                     </span>
                     <p className="text-[#1A2332] leading-relaxed font-medium">
@@ -202,7 +198,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
                     <button
                       id={`confirm-approval-btn-${appr.id}`}
                       onClick={() => handleQuickApprove(appr.id)}
-                      className="flex items-center gap-2 px-6 py-2.5 text-xs sm:text-sm font-bold bg-[#2BB673] hover:bg-[#249E63] text-[#1A2332] rounded-xl transition-all shadow-sm active:scale-95 cursor-pointer"
+                      className="flex items-center gap-2 px-6 py-2.5 text-xs sm:text-sm font-bold bg-[#2BB673] hover:bg-[#249E63] text-[#1A2332] rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer"
                     >
                       <CheckCircle2 size={16} />
                       <span>Yes – Post It</span>
@@ -213,16 +209,18 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
             );
           })
         ) : (
-          <div className="p-8 sm:p-10 bg-[#FFFFFF] rounded-3xl border border-[#E8E0D5] text-center space-y-3 shadow-sm">
-            <div className="w-12 h-12 rounded-full bg-[#3A9B6E]/15 text-[#3A9B6E] flex items-center justify-center mx-auto">
-              <ShieldCheck size={28} />
+          <div className="p-10 sm:p-12 bg-[#FFFFFF] rounded-3xl border border-[#E8E0D5] text-center space-y-4 shadow-xs">
+            <div className="w-16 h-16 rounded-3xl bg-[#2BB673]/15 text-[#2BB673] flex items-center justify-center mx-auto shadow-2xs">
+              <ShieldCheck size={36} />
             </div>
-            <h3 className="font-heading text-xl text-[#1A2332]">
-              Nothing needs your OK right now – you're all clear.
-            </h3>
-            <p className="text-xs sm:text-sm text-[#1A2332]/70 max-w-md mx-auto">
-              All high-risk actions are complete or safe. KIVO is running allowed tasks smoothly.
-            </p>
+            <div className="space-y-1 max-w-md mx-auto">
+              <h3 className="font-heading text-xl sm:text-2xl text-[#1A2332]">
+                Nothing needs your OK right now.
+              </h3>
+              <p className="text-sm text-[#1A2332]/70 leading-relaxed">
+                You’re all clear. KIVO is only doing safe work.
+              </p>
+            </div>
           </div>
         )}
       </div>
@@ -231,7 +229,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
       {resolvedApprovals.length > 0 && (
         <div className="pt-6 border-t border-[#E8E0D5] space-y-3">
           <h3 className="text-xs font-bold uppercase tracking-wider text-[#1A2332]/60">
-            Past Decisions & Authorizations
+            Past Decisions
           </h3>
           <div className="space-y-2.5">
             {resolvedApprovals.map((appr) => (
@@ -241,7 +239,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
               >
                 <div className="flex items-center gap-3">
                   {appr.status === 'approved' || appr.status === 'edited' ? (
-                    <CheckCircle2 size={18} className="text-[#3A9B6E] shrink-0" />
+                    <CheckCircle2 size={18} className="text-[#2BB673] shrink-0" />
                   ) : (
                     <XCircle size={18} className="text-[#B33A3A] shrink-0" />
                   )}
@@ -260,7 +258,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
                   <span
                     className={`font-bold uppercase tracking-wider text-[10px] px-2.5 py-0.5 rounded-full ${
                       appr.status === 'approved' || appr.status === 'edited'
-                        ? 'bg-[#3A9B6E]/15 text-[#1D7E4E]'
+                        ? 'bg-[#2BB673]/15 text-[#1D7E4E]'
                         : 'bg-[#B33A3A]/15 text-[#B33A3A]'
                     }`}
                   >

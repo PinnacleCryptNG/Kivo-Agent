@@ -1,15 +1,10 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
-  Layers,
-  Sparkles,
-  CheckSquare,
-  ShieldAlert,
-  Clock,
-  Activity,
-  Zap,
-  User,
   Plus,
   Compass,
+  User,
+  LogIn,
+  UserPlus,
 } from 'lucide-react';
 
 export type NavTab =
@@ -36,6 +31,19 @@ export const Navbar: React.FC<NavbarProps> = ({
   onResetScenario,
   onOpenNewOutcome,
 }) => {
+  const [showAuthDropdown, setShowAuthDropdown] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setShowAuthDropdown(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
   return (
     <header className="sticky top-0 z-40 bg-[#FDF9F3]/95 backdrop-blur-md border-b border-[#E8E0D5] transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -47,14 +55,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onSelectTab('home')}
               className="flex items-center gap-3 cursor-pointer group"
             >
-              <div className="w-10 h-10 rounded-2xl bg-[#2BB673] text-[#1A2332] flex items-center justify-center font-extrabold text-xl shadow-sm group-hover:scale-105 transition-transform">
+              <div className="w-10 h-10 rounded-2xl bg-[#2BB673] text-[#1A2332] flex items-center justify-center font-extrabold text-xl shadow-xs group-hover:scale-105 transition-transform">
                 <Compass size={22} className="text-[#1A2332]" />
               </div>
               <div className="flex items-center gap-2">
                 <span className="font-heading text-2xl sm:text-3xl tracking-tight text-[#1A2332]">
                   KIVO
                 </span>
-                <span className="hidden sm:inline-block text-[11px] font-bold tracking-wide uppercase px-2 py-0.5 rounded-full bg-[#2BB673]/15 text-[#1D7E4E] border border-[#2BB673]/30">
+                <span className="hidden sm:inline-block text-[10px] font-bold tracking-wide uppercase px-2 py-0.5 rounded-full border border-[#2BB673]/30 text-[#1D7E4E]">
                   Demo
                 </span>
               </div>
@@ -66,10 +74,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               id="nav-tab-home"
               onClick={() => onSelectTab('home')}
-              className={`px-4 py-2.5 rounded-xl transition-all ${
+              className={`h-10 px-4 rounded-xl transition-all cursor-pointer ${
                 currentTab === 'home'
-                  ? 'bg-[#1A2332] text-white shadow-sm'
-                  : 'text-[#1A2332]/70 hover:text-[#1A2332] hover:bg-[#F5EDE3]'
+                  ? 'bg-[#1A2332] text-white shadow-xs'
+                  : 'bg-[#F5EDE3] hover:bg-[#E8E0D5] text-[#1A2332]/70 hover:text-[#1A2332]'
               }`}
             >
               Home
@@ -78,10 +86,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               id="nav-tab-outcomes"
               onClick={() => onSelectTab('outcomes')}
-              className={`px-4 py-2.5 rounded-xl transition-all ${
+              className={`h-10 px-4 rounded-xl transition-all cursor-pointer ${
                 currentTab === 'outcomes'
-                  ? 'bg-[#1A2332] text-white shadow-sm'
-                  : 'text-[#1A2332]/70 hover:text-[#1A2332] hover:bg-[#F5EDE3]'
+                  ? 'bg-[#1A2332] text-white shadow-xs'
+                  : 'bg-[#F5EDE3] hover:bg-[#E8E0D5] text-[#1A2332]/70 hover:text-[#1A2332]'
               }`}
             >
               Goals & Outcomes
@@ -90,10 +98,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               id="nav-tab-approvals"
               onClick={() => onSelectTab('approvals')}
-              className={`px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 ${
+              className={`h-10 px-4 rounded-xl transition-all flex items-center gap-2 cursor-pointer ${
                 currentTab === 'approvals'
-                  ? 'bg-[#1A2332] text-white shadow-sm'
-                  : 'text-[#1A2332]/70 hover:text-[#1A2332] hover:bg-[#F5EDE3]'
+                  ? 'bg-[#1A2332] text-white shadow-xs'
+                  : 'bg-[#F5EDE3] hover:bg-[#E8E0D5] text-[#1A2332]/70 hover:text-[#1A2332]'
               }`}
             >
               <span>Needs Your OK</span>
@@ -107,10 +115,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               id="nav-tab-tasks"
               onClick={() => onSelectTab('tasks')}
-              className={`px-4 py-2.5 rounded-xl transition-all ${
+              className={`h-10 px-4 rounded-xl transition-all cursor-pointer ${
                 currentTab === 'tasks'
-                  ? 'bg-[#1A2332] text-white shadow-sm'
-                  : 'text-[#1A2332]/70 hover:text-[#1A2332] hover:bg-[#F5EDE3]'
+                  ? 'bg-[#1A2332] text-white shadow-xs'
+                  : 'bg-[#F5EDE3] hover:bg-[#E8E0D5] text-[#1A2332]/70 hover:text-[#1A2332]'
               }`}
             >
               Tasks
@@ -119,10 +127,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               id="nav-tab-activity"
               onClick={() => onSelectTab('activity')}
-              className={`px-4 py-2.5 rounded-xl transition-all ${
+              className={`h-10 px-4 rounded-xl transition-all cursor-pointer ${
                 currentTab === 'activity'
-                  ? 'bg-[#1A2332] text-white shadow-sm'
-                  : 'text-[#1A2332]/70 hover:text-[#1A2332] hover:bg-[#F5EDE3]'
+                  ? 'bg-[#1A2332] text-white shadow-xs'
+                  : 'bg-[#F5EDE3] hover:bg-[#E8E0D5] text-[#1A2332]/70 hover:text-[#1A2332]'
               }`}
             >
               What KIVO Did
@@ -131,10 +139,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               id="nav-tab-memory"
               onClick={() => onSelectTab('memory')}
-              className={`px-3 py-2.5 rounded-xl transition-all ${
+              className={`h-10 px-3.5 rounded-xl transition-all cursor-pointer ${
                 currentTab === 'memory'
-                  ? 'bg-[#1A2332] text-white shadow-sm'
-                  : 'text-[#1A2332]/60 hover:text-[#1A2332] hover:bg-[#F5EDE3]'
+                  ? 'bg-[#1A2332] text-white shadow-xs'
+                  : 'bg-[#F5EDE3] hover:bg-[#E8E0D5] text-[#1A2332]/70 hover:text-[#1A2332]'
               }`}
             >
               Memory
@@ -143,39 +151,65 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               id="nav-tab-connections"
               onClick={() => onSelectTab('connections')}
-              className={`px-3 py-2.5 rounded-xl transition-all ${
+              className={`h-10 px-3.5 rounded-xl transition-all cursor-pointer ${
                 currentTab === 'connections'
-                  ? 'bg-[#1A2332] text-white shadow-sm'
-                  : 'text-[#1A2332]/60 hover:text-[#1A2332] hover:bg-[#F5EDE3]'
+                  ? 'bg-[#1A2332] text-white shadow-xs'
+                  : 'bg-[#F5EDE3] hover:bg-[#E8E0D5] text-[#1A2332]/70 hover:text-[#1A2332]'
               }`}
             >
               Tools
             </button>
           </nav>
 
-          {/* Right Action & User Profile */}
+          {/* Right Action & Blank Avatar */}
           <div className="flex items-center gap-3 shrink-0">
             <button
               id="nav-new-outcome-btn"
               onClick={onOpenNewOutcome}
-              className="flex items-center gap-2 px-4 py-2.5 text-sm font-bold bg-[#2BB673] hover:bg-[#249E63] text-[#1A2332] rounded-xl transition-all shadow-sm active:scale-95"
+              className="h-10 flex items-center gap-2 px-4 text-sm font-bold bg-[#2BB673] hover:bg-[#249E63] text-[#1A2332] rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer"
             >
               <Plus size={16} className="text-[#1A2332]" />
               <span className="hidden sm:inline">New Goal</span>
             </button>
 
-            <div className="flex items-center gap-2.5 pl-2 border-l border-[#E8E0D5]">
-              <img
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"
-                alt="Maya Lin"
-                className="w-9 h-9 rounded-full object-cover border-2 border-[#E8E0D5]"
-              />
-              <div className="hidden lg:block text-left text-xs">
-                <div className="font-bold text-[#1A2332] leading-tight">
-                  Maya Lin
+            {/* Blank Neutral Grey Avatar Circle with Dropdown */}
+            <div className="relative pl-1" ref={dropdownRef}>
+              <button
+                id="user-avatar-btn"
+                onClick={() => setShowAuthDropdown(!showAuthDropdown)}
+                className="w-10 h-10 rounded-full bg-[#E2D8CC] hover:bg-[#D5C9BC] border-2 border-[#D5C9BC] flex items-center justify-center transition-all cursor-pointer shadow-2xs hover:shadow-xs active:scale-95 focus:outline-none"
+                aria-label="User Account"
+                title="Account"
+              >
+                <div className="w-2.5 h-2.5 rounded-full bg-[#A89D91]" />
+              </button>
+
+              {/* Minimal Clean Dropdown */}
+              {showAuthDropdown && (
+                <div
+                  id="auth-dropdown-menu"
+                  className="absolute right-0 mt-2 w-44 bg-[#FFFFFF] rounded-2xl border border-[#E8E0D5] shadow-xl py-2 z-50 animate-fade-in"
+                >
+                  <button
+                    onClick={() => {
+                      setShowAuthDropdown(false);
+                    }}
+                    className="w-full px-4 py-2.5 text-left text-xs font-bold text-[#1A2332] hover:bg-[#F5EDE3] flex items-center gap-2.5 transition-colors cursor-pointer"
+                  >
+                    <LogIn size={15} className="text-[#1A2332]/70" />
+                    <span>Sign in</span>
+                  </button>
+                  <button
+                    onClick={() => {
+                      setShowAuthDropdown(false);
+                    }}
+                    className="w-full px-4 py-2.5 text-left text-xs font-bold text-[#1A2332] hover:bg-[#F5EDE3] flex items-center gap-2.5 transition-colors cursor-pointer"
+                  >
+                    <UserPlus size={15} className="text-[#2BB673]" />
+                    <span>Create account</span>
+                  </button>
                 </div>
-                <div className="text-[11px] text-[#1A2332]/60">Team Lead</div>
-              </div>
+              )}
             </div>
           </div>
         </div>
@@ -184,9 +218,9 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex md:hidden items-center gap-1.5 py-2.5 overflow-x-auto text-xs font-semibold border-t border-[#E8E0D5] no-scrollbar">
           <button
             onClick={() => onSelectTab('home')}
-            className={`px-3 py-1.5 rounded-xl shrink-0 ${
+            className={`h-8 px-3 rounded-xl shrink-0 transition-all ${
               currentTab === 'home'
-                ? 'bg-[#1A2332] text-white'
+                ? 'bg-[#1A2332] text-white shadow-xs'
                 : 'text-[#1A2332]/70 bg-[#F5EDE3]'
             }`}
           >
@@ -194,9 +228,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
           <button
             onClick={() => onSelectTab('outcomes')}
-            className={`px-3 py-1.5 rounded-xl shrink-0 ${
+            className={`h-8 px-3 rounded-xl shrink-0 transition-all ${
               currentTab === 'outcomes'
-                ? 'bg-[#1A2332] text-white'
+                ? 'bg-[#1A2332] text-white shadow-xs'
                 : 'text-[#1A2332]/70 bg-[#F5EDE3]'
             }`}
           >
@@ -204,13 +238,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
           <button
             onClick={() => onSelectTab('approvals')}
-            className={`px-3 py-1.5 rounded-xl shrink-0 flex items-center gap-1 ${
+            className={`h-8 px-3 rounded-xl shrink-0 flex items-center gap-1.5 transition-all ${
               currentTab === 'approvals'
-                ? 'bg-[#1A2332] text-white'
+                ? 'bg-[#1A2332] text-white shadow-xs'
                 : 'text-[#1A2332]/70 bg-[#F5EDE3]'
             }`}
           >
-            Needs OK
+            Needs Your OK
             {pendingApprovalsCount > 0 && (
               <span className="w-4 h-4 rounded-full bg-[#B33A3A] text-white text-[10px] flex items-center justify-center font-bold">
                 {pendingApprovalsCount}
@@ -219,9 +253,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
           <button
             onClick={() => onSelectTab('tasks')}
-            className={`px-3 py-1.5 rounded-xl shrink-0 ${
+            className={`h-8 px-3 rounded-xl shrink-0 transition-all ${
               currentTab === 'tasks'
-                ? 'bg-[#1A2332] text-white'
+                ? 'bg-[#1A2332] text-white shadow-xs'
                 : 'text-[#1A2332]/70 bg-[#F5EDE3]'
             }`}
           >
@@ -229,9 +263,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
           <button
             onClick={() => onSelectTab('activity')}
-            className={`px-3 py-1.5 rounded-xl shrink-0 ${
+            className={`h-8 px-3 rounded-xl shrink-0 transition-all ${
               currentTab === 'activity'
-                ? 'bg-[#1A2332] text-white'
+                ? 'bg-[#1A2332] text-white shadow-xs'
                 : 'text-[#1A2332]/70 bg-[#F5EDE3]'
             }`}
           >

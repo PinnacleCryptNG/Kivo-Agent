@@ -340,8 +340,10 @@ export default function App() {
 
             <RecentActivityFeed
               logs={logs}
-              onInspectEvidence={(ev) => setActiveEvidence(ev)}
-              evidenceStore={evidenceStore}
+              onOpenEvidence={(evId) => {
+                const found = evidenceStore.find((e) => e.id === evId);
+                if (found) setActiveEvidence(found);
+              }}
             />
           </div>
         )}
@@ -361,7 +363,7 @@ export default function App() {
                     onClick={() => setSelectedOutcomeId(o.id)}
                     className={`px-4 py-2 rounded-xl font-bold whitespace-nowrap transition-all border cursor-pointer ${
                       selectedOutcomeId === o.id
-                        ? 'bg-[#1A2332] text-white border-transparent shadow-sm'
+                        ? 'bg-[#1A2332] text-white border-transparent shadow-xs'
                         : 'bg-[#FFFFFF] text-[#1A2332] border-[#E8E0D5] hover:bg-[#F5EDE3]'
                     }`}
                   >
@@ -426,8 +428,10 @@ export default function App() {
 
             <RecentActivityFeed
               logs={logs}
-              onInspectEvidence={(ev) => setActiveEvidence(ev)}
-              evidenceStore={evidenceStore}
+              onOpenEvidence={(evId) => {
+                const found = evidenceStore.find((e) => e.id === evId);
+                if (found) setActiveEvidence(found);
+              }}
             />
           </div>
         )}

@@ -5,9 +5,7 @@ import {
   CheckCircle2,
   Clock,
   ArrowRight,
-  TrendingUp,
   AlertCircle,
-  Sparkles,
 } from 'lucide-react';
 import { DailyBrief } from '../../types';
 
@@ -20,12 +18,11 @@ interface DailyBriefCardProps {
 export const DailyBriefCard: React.FC<DailyBriefCardProps> = ({
   brief,
   onOpenApproval,
-  onSelectOutcome,
 }) => {
   return (
     <div
       id="daily-brief-card"
-      className="bg-[#FFFFFF] border border-[#E8E0D5] rounded-3xl p-6 sm:p-7 shadow-sm space-y-5"
+      className="bg-[#FFFFFF] border border-[#E8E0D5] rounded-3xl p-6 sm:p-7 shadow-xs space-y-5"
     >
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E8E0D5]">
@@ -62,17 +59,17 @@ export const DailyBriefCard: React.FC<DailyBriefCardProps> = ({
         <div className="p-4 rounded-2xl bg-[#F5EDE3] border border-[#E8E0D5] space-y-2.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-bold uppercase text-[#1D7E4E]">
-              <CheckCircle2 size={16} className="text-[#3A9B6E]" />
+              <CheckCircle2 size={16} className="text-[#2BB673]" />
               <span>Ready ({brief.readinessScore.readyCount})</span>
             </div>
-            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[#3A9B6E]/15 text-[#1D7E4E]">
+            <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-[#2BB673]/15 text-[#1D7E4E]">
               Good
             </span>
           </div>
           <ul className="space-y-1.5 text-xs text-[#1A2332]/80">
             {brief.readinessScore.readyItems?.map((item, idx) => (
               <li key={idx} className="flex items-start gap-1.5">
-                <span className="text-[#3A9B6E] font-bold">✓</span>
+                <span className="text-[#2BB673] font-bold">✓</span>
                 <span>{item}</span>
               </li>
             ))}

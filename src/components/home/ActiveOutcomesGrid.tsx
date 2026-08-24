@@ -1,12 +1,9 @@
 import React from 'react';
 import { Outcome } from '../../types';
 import {
-  Compass,
   ArrowRight,
-  CheckCircle2,
   Clock,
   ShieldAlert,
-  Users,
   Plus,
 } from 'lucide-react';
 
@@ -36,7 +33,7 @@ export const ActiveOutcomesGrid: React.FC<ActiveOutcomesGridProps> = ({
         <button
           id="create-outcome-btn-grid"
           onClick={onOpenNewOutcomeModal}
-          className="flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold bg-[#2BB673] hover:bg-[#249E63] text-[#1A2332] rounded-xl transition-all self-start sm:self-auto shadow-sm active:scale-95 cursor-pointer"
+          className="h-10 flex items-center gap-2 px-4 text-xs sm:text-sm font-bold bg-[#2BB673] hover:bg-[#249E63] text-[#1A2332] rounded-xl transition-all self-start sm:self-auto shadow-xs active:scale-95 cursor-pointer whitespace-nowrap"
         >
           <Plus size={16} />
           <span>New Goal</span>
@@ -46,8 +43,6 @@ export const ActiveOutcomesGrid: React.FC<ActiveOutcomesGridProps> = ({
       {/* Grid of Outcome Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {outcomes.map((outcome) => {
-          const completedSteps = outcome.steps?.filter((s) => s.status === 'completed').length || 0;
-          const totalSteps = outcome.steps?.length || 0;
           const hasWaiting = outcome.steps?.some((s) => s.status === 'waiting_approval');
 
           return (
@@ -55,7 +50,7 @@ export const ActiveOutcomesGrid: React.FC<ActiveOutcomesGridProps> = ({
               key={outcome.id}
               id={`outcome-card-${outcome.id}`}
               onClick={() => onSelectOutcome(outcome.id)}
-              className="bg-[#FFFFFF] hover:bg-[#F5EDE3]/50 border border-[#E8E0D5] hover:border-[#2BB673] rounded-3xl p-5 sm:p-6 transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md flex flex-col justify-between space-y-4 group"
+              className="bg-[#FFFFFF] hover:bg-[#F5EDE3]/40 border border-[#E8E0D5] hover:border-[#2BB673] rounded-3xl p-5 sm:p-6 transition-all duration-200 cursor-pointer shadow-xs hover:shadow-sm flex flex-col justify-between space-y-4 group"
             >
               <div className="space-y-3">
                 {/* Status Badges */}
@@ -68,16 +63,16 @@ export const ActiveOutcomesGrid: React.FC<ActiveOutcomesGridProps> = ({
                     }`}
                   >
                     {outcome.priority === 'urgent'
-                      ? 'Launch Critical'
+                      ? 'Urgent'
                       : outcome.priority === 'high'
-                      ? 'High Priority'
+                      ? 'High'
                       : 'Normal'}
                   </span>
 
                   {hasWaiting && (
                     <span className="flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#B33A3A]/15 text-[#B33A3A]">
                       <ShieldAlert size={12} />
-                      Needs OK
+                      Needs Your OK
                     </span>
                   )}
                 </div>
@@ -102,9 +97,7 @@ export const ActiveOutcomesGrid: React.FC<ActiveOutcomesGridProps> = ({
                   </div>
                   <div className="w-full bg-[#F5EDE3] rounded-full h-2 overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all ${
-                        outcome.progress >= 100 ? 'bg-[#2BB673]' : 'bg-[#E8B923]'
-                      }`}
+                      className="h-full rounded-full transition-all bg-[#2BB673]"
                       style={{ width: `${outcome.progress}%` }}
                     />
                   </div>

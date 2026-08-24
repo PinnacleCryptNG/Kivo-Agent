@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, X, ArrowRight, Loader2, Compass } from 'lucide-react';
+import { X, ArrowRight, Loader2, Compass } from 'lucide-react';
 
 interface NewOutcomeModalProps {
   isOpen: boolean;
@@ -16,13 +16,15 @@ export const NewOutcomeModal: React.FC<NewOutcomeModalProps> = ({
 }) => {
   const [outcomePrompt, setOutcomePrompt] = useState('');
   const [priority, setPriority] = useState('high');
-  const [deadline, setDeadline] = useState('Friday, 16:00 UTC');
+  const [deadline, setDeadline] = useState('Friday, 4:00 PM');
 
   if (!isOpen) return null;
 
+  const isPromptValid = outcomePrompt.trim().length >= 4;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!outcomePrompt.trim() || isLoading) return;
+    if (!isPromptValid || isLoading) return;
     await onSubmit(outcomePrompt.trim(), priority, deadline);
     setOutcomePrompt('');
     onClose();
@@ -31,12 +33,12 @@ export const NewOutcomeModal: React.FC<NewOutcomeModalProps> = ({
   return (
     <div
       id="new-outcome-modal-backdrop"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/50 backdrop-blur-sm animate-fade-in overflow-y-auto"
       onClick={onClose}
     >
       <div
         id="new-outcome-modal-container"
-        className="bg-[#FFFFFF] border border-[#E8E0D5] rounded-3xl shadow-2xl w-full max-w-xl overflow-hidden"
+        className="bg-[#FFFFFF] border border-[#E8E0D5] rounded-3xl shadow-2xl w-full max-w-xl overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-6 sm:px-7 py-5 border-b border-[#E8E0D5] bg-[#F5EDE3]/50">
@@ -45,7 +47,7 @@ export const NewOutcomeModal: React.FC<NewOutcomeModalProps> = ({
               <Compass size={22} className="text-[#1A2332]" />
             </div>
             <div>
-              <h3 className="font-heading text-xl text-[#1A2332]">
+              <h3 className="font-heading text-xl sm:text-2xl text-[#1A2332]">
                 Give KIVO a New Goal
               </h3>
               <p className="text-xs text-[#1A2332]/70">
@@ -69,29 +71,29 @@ export const NewOutcomeModal: React.FC<NewOutcomeModalProps> = ({
             </label>
             <textarea
               required
-              rows={3}
+              rows={4}
               value={outcomePrompt}
               onChange={(e) => setOutcomePrompt(e.target.value)}
-              placeholder="e.g. Prepare our team, documentation, and community for the v2.4 upgrade launch next Tuesday..."
+              placeholder="e.g. Prepare our team, documentation, and community for the upgrade launch next Tuesday..."
               className="w-full p-4 bg-[#FDF9F3] border border-[#E8E0D5] rounded-2xl text-base font-medium text-[#1A2332] placeholder-[#1A2332]/40 focus:outline-none focus:border-[#2BB673]"
             />
             <p className="text-xs text-[#1A2332]/60 mt-1.5">
-              Tip: You don't need to write every task. KIVO looks at your tools and builds the steps automatically.
+              Just say the goal. KIVO will figure out the steps.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="font-bold text-xs text-[#1A2332] block mb-1">
-                How Important Is It?
+                How important?
               </label>
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
                 className="w-full p-3 bg-[#FDF9F3] border border-[#E8E0D5] rounded-xl text-xs font-bold text-[#1A2332]"
               >
-                <option value="urgent">Urgent (Launch Critical)</option>
-                <option value="high">High Priority</option>
+                <option value="urgent">Urgent</option>
+                <option value="high">High</option>
                 <option value="normal">Normal</option>
                 <option value="low">Low</option>
               </select>
@@ -105,24 +107,24 @@ export const NewOutcomeModal: React.FC<NewOutcomeModalProps> = ({
                 type="text"
                 value={deadline}
                 onChange={(e) => setDeadline(e.target.value)}
-                placeholder="e.g. Friday, 16:00 UTC"
+                placeholder="e.g. Friday, 4:00 PM"
                 className="w-full p-3 bg-[#FDF9F3] border border-[#E8E0D5] rounded-xl text-xs font-semibold text-[#1A2332]"
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-[#E8E0D5]">
+          <div className="flex items-center justify-end gap-3 pt-4 pb-2 border-t border-[#E8E0D5]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 text-xs font-bold text-[#1A2332]/70 hover:bg-[#F5EDE3] rounded-xl cursor-pointer"
+              className="px-3 py-2 text-xs font-semibold text-[#1A2332]/60 hover:text-[#1A2332] transition-colors cursor-pointer bg-transparent border-0"
             >
               Cancel
             </button>
             <button
               type="submit"
-              disabled={!outcomePrompt.trim() || isLoading}
-              className="flex items-center gap-2 px-6 py-3 font-bold text-sm bg-[#2BB673] hover:bg-[#249E63] text-[#1A2332] rounded-xl transition-all shadow-sm disabled:opacity-50 cursor-pointer active:scale-95"
+              disabled={!isPromptValid || isLoading}
+              className="flex items-center gap-2 px-6 py-3 font-bold text-sm bg-[#2BB673] hover:bg-[#249E63] text-[#1A2332] rounded-xl transition-all shadow-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer active:scale-95"
             >
               {isLoading ? (
                 <>
@@ -131,7 +133,7 @@ export const NewOutcomeModal: React.FC<NewOutcomeModalProps> = ({
                 </>
               ) : (
                 <>
-                  <span>Understand & Make Plan</span>
+                  <span>Make the Plan</span>
                   <ArrowRight size={16} />
                 </>
               )}
@@ -142,3 +144,4 @@ export const NewOutcomeModal: React.FC<NewOutcomeModalProps> = ({
     </div>
   );
 };
+

@@ -8,7 +8,7 @@ import {
 import confetti from 'canvas-confetti';
 
 interface FlagshipDemoStepperProps {
-  currentStepIndex: number; // 1 to 5
+  currentStepIndex: number; // 1 to 4
   onSelectStep: (step: number) => void;
   onResetScenario: () => Promise<void>;
   onTriggerApprove: () => Promise<void>;
@@ -17,41 +17,37 @@ interface FlagshipDemoStepperProps {
 }
 
 export const FlagshipDemoStepper: React.FC<FlagshipDemoStepperProps> = ({
-  currentStepIndex,
   onSelectStep,
   onResetScenario,
   onTriggerApprove,
-  onRunAutonomous,
   launchProgress,
 }) => {
+  const isGoalCompleted = launchProgress >= 100;
+
   const steps = [
     {
       step: 1,
-      num: '1',
       title: '1. Understand',
-      desc: 'Finds problems that are blocking progress.',
+      desc: 'Listens to your goal and finds what is unclear or blocking progress.',
       status: 'completed',
     },
     {
       step: 2,
-      num: '2',
       title: '2. Plan',
-      desc: 'Decides what is safe to do by itself and what needs a human.',
+      desc: 'Sorts what KIVO can do by itself and what needs your OK.',
       status: 'completed',
     },
     {
       step: 3,
-      num: '3',
       title: '3. KIVO Works',
-      desc: 'Does the safe work by itself across your tools.',
+      desc: 'Does the safe work across your tools.',
       status: 'completed',
     },
     {
       step: 4,
-      num: '4',
       title: '4. Needs Your OK',
       desc: 'Stops and asks you before posting or changing important things.',
-      status: launchProgress >= 100 ? 'completed' : 'active',
+      status: isGoalCompleted ? 'completed' : 'active',
     },
   ];
 
@@ -66,85 +62,67 @@ export const FlagshipDemoStepper: React.FC<FlagshipDemoStepperProps> = ({
   return (
     <div
       id="flagship-demo-stepper"
-      className="w-full bg-[#F5EDE3] text-[#1A2332] rounded-3xl p-5 sm:p-7 border border-[#E8E0D5] shadow-xs mb-6"
+      className="w-full bg-[#FFFFFF] text-[#0F172A] rounded-3xl p-6 sm:p-8 border border-[#E7E0D5] shadow-sm mb-6"
     >
       {/* Top Banner Row */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E8E0D5]">
-        <div className="flex items-start sm:items-center gap-3.5">
-          <div className="w-10 h-10 rounded-2xl bg-[#2BB673] text-[#1A2332] flex items-center justify-center font-bold shrink-0 shadow-xs">
-            <Zap size={20} className="text-[#1A2332]" />
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E7E0D5]">
+        <div className="flex items-start sm:items-center gap-4">
+          <div className="w-11 h-11 rounded-2xl bg-[#0F172A] text-[#C9A227] flex items-center justify-center font-bold shrink-0 shadow-xs">
+            <Zap size={22} className="text-[#C9A227]" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border border-[#2BB673]/30 text-[#1D7E4E]">
-                Demo
+              <span className="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full border border-[#E7E0D5] text-[#0F172A]/50">
+                Workflow
               </span>
-              <span className="text-xs font-semibold text-[#1A2332]/60">
+              <span className="text-xs font-semibold text-[#0F172A]/60">
                 Nova Protocol Launch
               </span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-heading text-[#1A2332] tracking-tight mt-0.5">
+            <h2 className="text-xl sm:text-2xl font-heading font-extrabold text-[#0F172A] tracking-tight mt-0.5">
               Watch KIVO turn your goal into finished work.
             </h2>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
+        <div className="flex flex-wrap items-center gap-4 self-start md:self-auto">
           <button
             id="reset-demo-scenario-btn"
             onClick={onResetScenario}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#1A2332]/60 hover:text-[#1A2332] transition-colors cursor-pointer"
-            title="Reset Demo to starting point"
+            className="flex items-center gap-1.5 text-xs font-semibold text-[#0F172A]/50 hover:text-[#0F172A] transition-colors cursor-pointer"
+            title="Reset to starting state"
           >
             <RotateCcw size={13} />
             <span>Reset Demo</span>
           </button>
 
-          {launchProgress < 100 ? (
+          {!isGoalCompleted ? (
             <button
               id="quick-approve-launch-btn"
               onClick={async () => {
                 await onTriggerApprove();
                 handleFireConfetti();
               }}
-              className="flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold bg-[#2BB673] hover:bg-[#249E63] text-[#1A2332] rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer text-center"
+              className="flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] text-sm font-bold bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer text-center"
             >
               <ShieldCheck size={18} className="shrink-0" />
-              <span>1-Click Approve Launch → Finish to 100%</span>
+              <span>Approve & Finish Goal</span>
             </button>
           ) : (
             <button
               id="confetti-outcome-btn"
               onClick={handleFireConfetti}
-              className="flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold bg-[#2BB673] text-[#1A2332] rounded-xl transition-all shadow-xs cursor-pointer text-center"
+              className="flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] text-sm font-bold bg-[#0F172A] text-white rounded-xl transition-all shadow-xs cursor-pointer text-center active:scale-95"
             >
-              <CheckCircle2 size={18} className="shrink-0 text-[#1A2332]" />
-              <span>Launch 100% Complete & Verified!</span>
+              <CheckCircle2 size={18} className="shrink-0 text-[#2A9D8F]" />
+              <span>Goal Verified & Finished!</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* Progress Bar & Readiness Summary */}
-      <div className="py-4 space-y-2">
-        <div className="flex items-baseline justify-between">
-          <span className="font-heading text-2xl sm:text-3xl font-extrabold text-[#1A2332]">
-            {launchProgress}% ready
-          </span>
-          <span className="text-xs font-semibold text-[#1A2332]/60">
-            Goal Completion
-          </span>
-        </div>
-        <div className="w-full bg-[#E8E0D5] rounded-full h-3 overflow-hidden">
-          <div
-            className="h-full rounded-full bg-[#2BB673] transition-all duration-500"
-            style={{ width: `${launchProgress}%` }}
-          />
-        </div>
-      </div>
-
-      {/* 4 Clean Big Steps with Even Heights and Spacing */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-3">
+      {/* 4 Clean Step Cards with breathing room */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-6">
         {steps.map((s) => {
           const isDone = s.status === 'completed';
           const isActive = s.status === 'active';
@@ -153,27 +131,27 @@ export const FlagshipDemoStepper: React.FC<FlagshipDemoStepperProps> = ({
             <div
               key={s.step}
               onClick={() => onSelectStep(s.step)}
-              className={`p-4 rounded-2xl transition-all cursor-pointer bg-[#FDF9F3] border flex flex-col justify-between min-h-[110px] h-full border-l-4 ${
+              className={`p-5 rounded-2xl transition-all cursor-pointer border flex flex-col justify-between min-h-[125px] h-full ${
                 isActive
-                  ? 'border-l-[#2BB673] border-[#E8E0D5] shadow-sm ring-2 ring-[#2BB673]/30'
+                  ? 'bg-[#FFFFFF] border-[#C9A227] ring-2 ring-[#C9A227]/25 shadow-md'
                   : isDone
-                  ? 'border-l-[#2BB673] border-[#E8E0D5] opacity-90'
-                  : 'border-l-[#E8E0D5] border-[#E8E0D5] opacity-60'
+                  ? 'bg-[#F8F5F0]/70 border-[#E7E0D5] opacity-75 hover:opacity-100 hover:bg-[#FFFFFF]'
+                  : 'bg-[#F8F5F0]/40 border-[#E7E0D5] opacity-50'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-sm font-bold tracking-tight text-[#1A2332]">
+                <span className="text-sm font-bold tracking-tight text-[#0F172A]">
                   {s.title}
                 </span>
                 {isDone ? (
-                  <CheckCircle2 size={18} className="text-[#2BB673] shrink-0" />
+                  <CheckCircle2 size={18} className="text-[#2A9D8F] shrink-0" />
                 ) : isActive ? (
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#2BB673] animate-ping shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#C9A227] animate-ping shrink-0" />
                 ) : (
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#E8E0D5] shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#E7E0D5] shrink-0" />
                 )}
               </div>
-              <p className="text-xs text-[#1A2332]/75 leading-relaxed">
+              <p className="text-xs text-[#0F172A]/75 leading-relaxed font-normal">
                 {s.desc}
               </p>
             </div>

@@ -45,51 +45,49 @@ export const WorkPlanStepCard: React.FC<WorkPlanStepCardProps> = ({
   return (
     <div
       id={`work-step-card-${step.id}`}
-      className={`p-4 sm:p-5 rounded-2xl border transition-all ${
+      className={`p-5 rounded-2xl border transition-all ${
         isCompleted
-          ? 'bg-[#FFFFFF] border-[#3A9B6E]/40 shadow-sm'
+          ? 'bg-[#FFFFFF] border-[#2A9D8F]/40 shadow-xs'
           : isWaitingApproval
-          ? 'bg-[#FFFFFF] border-2 border-[#B33A3A] shadow-md'
-          : 'bg-[#FFFFFF] border-[#E8E0D5]'
+          ? 'bg-[#FFFFFF] border-2 border-[#C45C26] shadow-sm'
+          : 'bg-[#FFFFFF] border-[#E7E0D5] shadow-xs'
       }`}
     >
-      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3.5">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         {/* Left: Index, Title, Badges */}
         <div className="flex items-start gap-3.5 flex-1 min-w-0">
           <div
             className={`w-8 h-8 rounded-xl flex items-center justify-center font-bold text-sm shrink-0 mt-0.5 ${
               isCompleted
-                ? 'bg-[#3A9B6E]/15 text-[#1D7E4E]'
+                ? 'bg-[#2A9D8F]/15 text-[#2A9D8F]'
                 : isWaitingApproval
-                ? 'bg-[#B33A3A]/15 text-[#B33A3A]'
-                : 'bg-[#F5EDE3] text-[#1A2332]'
+                ? 'bg-[#C45C26]/15 text-[#C45C26]'
+                : 'bg-[#F8F5F0] text-[#0F172A] border border-[#E7E0D5]'
             }`}
           >
-            {isCompleted ? <CheckCircle2 size={18} className="text-[#3A9B6E]" /> : index + 1}
+            {isCompleted ? <CheckCircle2 size={18} className="text-[#2A9D8F]" /> : index + 1}
           </div>
 
-          <div className="flex-1 min-w-0 space-y-1">
+          <div className="flex-1 min-w-0 space-y-1.5">
             <div className="flex items-center flex-wrap gap-2">
-              <h4 className="font-bold text-[#1A2332] text-base leading-snug">
+              <h4 className="font-bold text-[#0F172A] text-base leading-snug">
                 {step.title}
               </h4>
               <ToolBadge tool={step.tool} size="sm" />
               <PermissionPill level={step.permissionLevel} />
             </div>
 
-            <p className="text-xs sm:text-sm text-[#1A2332]/75 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#0F172A]/75 leading-relaxed font-normal">
               {step.description}
             </p>
 
             {/* Meta Row: Assignee, Completion Criteria, Why button */}
-            <div className="flex items-center flex-wrap gap-3 pt-2 text-xs text-[#1A2332]/65">
+            <div className="flex items-center flex-wrap gap-3 pt-2 text-xs text-[#0F172A]/65">
               {step.assignee && (
-                <div className="flex items-center gap-1.5 font-semibold text-[#1A2332]">
-                  <img
-                    src={step.assignee.avatar}
-                    alt={step.assignee.name}
-                    className="w-4 h-4 rounded-full object-cover"
-                  />
+                <div className="flex items-center gap-1.5 font-semibold text-[#0F172A]">
+                  <span className="w-4 h-4 rounded-full bg-[#E7E0D5] flex items-center justify-center text-[9px] font-bold">
+                    {step.assignee.name?.charAt(0) || 'U'}
+                  </span>
                   <span>{step.assignee.name}</span>
                 </div>
               )}
@@ -97,14 +95,14 @@ export const WorkPlanStepCard: React.FC<WorkPlanStepCardProps> = ({
               <span>•</span>
 
               <span className="truncate max-w-[280px]">
-                <span className="font-semibold text-[#1A2332]">Proof requirement: </span>
+                <span className="font-semibold text-[#0F172A]">Proof: </span>
                 {step.completionTest}
               </span>
 
               <button
                 id={`why-step-btn-${step.id}`}
                 onClick={() => onOpenWhy(step)}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#1D7E4E] hover:underline cursor-pointer ml-auto sm:ml-0"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#C9A227] hover:underline cursor-pointer ml-auto sm:ml-0"
               >
                 <HelpCircle size={13} />
                 Why this step?
@@ -119,10 +117,10 @@ export const WorkPlanStepCard: React.FC<WorkPlanStepCardProps> = ({
             <button
               id={`show-evidence-btn-${step.id}`}
               onClick={() => onInspectEvidence(step.evidence)}
-              className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold bg-[#F5EDE3] hover:bg-[#E8E0D5] text-[#1A2332] border border-[#E8E0D5] rounded-xl transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold bg-[#F8F5F0] hover:bg-[#E7E0D5] text-[#0F172A] border border-[#E7E0D5] rounded-xl transition-colors cursor-pointer active:scale-95 shadow-2xs"
             >
-              <FileCheck size={14} className="text-[#2BB673]" />
-              Proof & Receipt
+              <FileCheck size={14} className="text-[#C9A227]" />
+              Proof Receipt
             </button>
           )}
 
@@ -130,7 +128,7 @@ export const WorkPlanStepCard: React.FC<WorkPlanStepCardProps> = ({
             <button
               id={`step-action-approval-${step.id}`}
               onClick={() => onTriggerApproval && step.approvalId && onTriggerApproval(step.approvalId)}
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold bg-[#B33A3A] hover:bg-[#962E2E] text-white rounded-xl transition-all shadow-sm active:scale-95 cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold bg-[#C45C26] hover:bg-[#B34F1D] text-white rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer"
             >
               <ShieldAlert size={14} />
               Review & OK
@@ -140,7 +138,7 @@ export const WorkPlanStepCard: React.FC<WorkPlanStepCardProps> = ({
               id={`step-execute-btn-${step.id}`}
               onClick={() => onExecuteStep(step.id)}
               disabled={isRunning}
-              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold bg-[#1A2332] hover:bg-[#2C384A] text-white rounded-xl transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-2 text-xs font-bold bg-[#0F172A] hover:bg-[#1E293B] text-white rounded-xl transition-colors shadow-xs disabled:opacity-50 cursor-pointer active:scale-95"
             >
               <Play size={13} />
               {isRunning ? 'Running...' : 'Run Step'}
@@ -151,8 +149,8 @@ export const WorkPlanStepCard: React.FC<WorkPlanStepCardProps> = ({
             <button
               id={`toggle-logs-btn-${step.id}`}
               onClick={() => setShowLogs(!showLogs)}
-              className="p-2 text-[#1A2332]/60 hover:text-[#1A2332] rounded-xl hover:bg-[#F5EDE3] transition-colors cursor-pointer"
-              title="Toggle details"
+              className="p-2 text-[#0F172A]/60 hover:text-[#0F172A] rounded-xl hover:bg-[#F8F5F0] transition-colors cursor-pointer"
+              title="Toggle logs"
             >
               {showLogs ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
             </button>
@@ -160,16 +158,16 @@ export const WorkPlanStepCard: React.FC<WorkPlanStepCardProps> = ({
         </div>
       </div>
 
-      {/* Expandable Live Execution Logs in clean card */}
+      {/* Expandable Live Execution Logs */}
       {showLogs && step.logOutput && (
-        <div className="mt-3 pt-3 border-t border-[#E8E0D5]">
-          <div className="flex items-center gap-1.5 text-xs font-bold uppercase text-[#1A2332]/60 mb-2">
+        <div className="mt-3.5 pt-3.5 border-t border-[#E7E0D5]">
+          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0F172A]/60 mb-2">
             <Terminal size={13} /> What happened in this step
           </div>
-          <div className="bg-[#FDF9F3] text-[#1A2332] font-mono text-xs p-3.5 rounded-xl space-y-1.5 border border-[#E8E0D5]">
+          <div className="bg-[#F8F5F0] text-[#0F172A] font-mono text-xs p-3.5 rounded-xl space-y-1.5 border border-[#E7E0D5]">
             {step.logOutput.map((line, lIdx) => (
               <div key={lIdx} className="flex items-start gap-2">
-                <span className="text-[#2BB673] font-bold">›</span>
+                <span className="text-[#C9A227] font-bold">›</span>
                 <span>{line}</span>
               </div>
             ))}

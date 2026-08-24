@@ -32,14 +32,10 @@ import { EvidenceModal } from './components/common/EvidenceModal';
 import { WhyDialog } from './components/common/WhyDialog';
 import { NewOutcomeModal } from './components/outcomes/NewOutcomeModal';
 import {
-  Sparkles,
-  Zap,
-  CheckCircle2,
-  AlertTriangle,
-  RotateCcw,
   Check,
-  X,
+  AlertTriangle,
   Info,
+  X,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
@@ -237,20 +233,20 @@ export default function App() {
     }
   };
 
-  // 1-Click Reset Demo
+  // Reset Demo
   const handleResetScenario = async () => {
     try {
       await fetch('/api/v1/demo/reset-nova', { method: 'POST' });
       setSelectedOutcomeId('outcome-launch');
       setDemoStepIndex(4);
-      addToast('Demo scenario reset to 82% ready state.', 'info');
+      addToast('Demo scenario reset to initial state.', 'info');
       await fetchData();
     } catch (err) {
       console.error('Failed to reset demo scenario:', err);
     }
   };
 
-  // Quick 1-Click Approve Launch Post for Demo Step 4
+  // Quick Approve Launch for Demo Step 4
   const handleQuickApproveLaunch = async () => {
     const launchApproval = approvals.find(
       (a) => a.id === 'appr-launch-x' || a.status === 'pending'
@@ -353,7 +349,7 @@ export default function App() {
     outcomes.find((o) => o.id === 'outcome-launch')?.progress || 82;
 
   return (
-    <div id="kivo-app-root" className="min-h-screen bg-[#FDF9F3] text-[#1A2332] flex flex-col antialiased">
+    <div id="kivo-app-root" className="min-h-screen bg-[#F8F5F0] text-[#0F172A] flex flex-col antialiased">
       {/* Toast Notification Container */}
       <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4">
         {toasts.map((t) => (
@@ -361,19 +357,19 @@ export default function App() {
             key={t.id}
             className={`pointer-events-auto flex items-center justify-between gap-3 p-4 rounded-2xl shadow-xl border text-xs font-bold animate-fade-in ${
               t.type === 'success'
-                ? 'bg-[#1A2332] text-white border-[#2BB673]'
+                ? 'bg-[#0F172A] text-white border-[#C9A227]'
                 : t.type === 'error'
-                ? 'bg-[#B33A3A] text-white border-white/20'
-                : 'bg-[#FFFFFF] text-[#1A2332] border-[#E8E0D5]'
+                ? 'bg-[#C45C26] text-white border-white/20'
+                : 'bg-[#FFFFFF] text-[#0F172A] border-[#E7E0D5]'
             }`}
           >
             <div className="flex items-center gap-2.5">
               {t.type === 'success' ? (
-                <Check size={16} className="text-[#2BB673] shrink-0" />
+                <Check size={16} className="text-[#C9A227] shrink-0" />
               ) : t.type === 'error' ? (
                 <AlertTriangle size={16} className="text-white shrink-0" />
               ) : (
-                <Info size={16} className="text-[#2BB673] shrink-0" />
+                <Info size={16} className="text-[#C9A227] shrink-0" />
               )}
               <span className="leading-snug">{t.message}</span>
             </div>
@@ -439,7 +435,7 @@ export default function App() {
             {dailyBrief && (
               <DailyBriefCard
                 brief={dailyBrief}
-                onOpenApproval={(apprId) => {
+                onOpenApproval={() => {
                   setCurrentTab('approvals');
                 }}
                 onSelectOutcome={(outId) => {
@@ -455,6 +451,7 @@ export default function App() {
                 setSelectedOutcomeId(outId);
                 setCurrentTab('outcomes');
               }}
+              onOpenNewOutcomeModal={() => setIsNewOutcomeModalOpen(true)}
             />
 
             <RecentActivityFeed
@@ -473,17 +470,17 @@ export default function App() {
             {/* Outcome Switcher if multiple */}
             {outcomes.length > 1 && (
               <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
-                <span className="font-bold text-[#1A2332]/60 uppercase tracking-wider shrink-0 mr-1">
+                <span className="font-bold text-[#0F172A]/60 uppercase tracking-wider shrink-0 mr-1">
                   Goals:
                 </span>
                 {outcomes.map((o) => (
                   <button
                     key={o.id}
                     onClick={() => setSelectedOutcomeId(o.id)}
-                    className={`px-4 py-2 rounded-xl font-bold whitespace-nowrap transition-all border cursor-pointer ${
+                    className={`px-4 py-2.5 rounded-xl font-bold whitespace-nowrap transition-all border cursor-pointer ${
                       selectedOutcomeId === o.id
-                        ? 'bg-[#1A2332] text-white border-transparent shadow-xs'
-                        : 'bg-[#FFFFFF] text-[#1A2332] border-[#E8E0D5] hover:bg-[#F5EDE3]'
+                        ? 'bg-[#0F172A] text-white border-transparent shadow-xs'
+                        : 'bg-[#FFFFFF] text-[#0F172A] border-[#E7E0D5] hover:bg-[#F8F5F0]'
                     }`}
                   >
                     {o.title} ({o.progress}%)
@@ -498,7 +495,7 @@ export default function App() {
               onRunAutonomous={handleRunAutonomous}
               onInspectEvidence={(ev) => setActiveEvidence(ev)}
               onOpenWhy={(step) => setActiveWhyStep(step)}
-              onTriggerApproval={(apprId) => {
+              onTriggerApproval={() => {
                 setCurrentTab('approvals');
               }}
               onResetScenario={handleResetScenario}
@@ -522,6 +519,7 @@ export default function App() {
             users={users}
             onUpdateTaskStatus={handleUpdateTaskStatus}
             onCreateTask={handleCreateTask}
+            onOpenNewGoalModal={() => setIsNewOutcomeModalOpen(true)}
           />
         )}
 
@@ -530,17 +528,17 @@ export default function App() {
           <div className="max-w-5xl mx-auto space-y-4 animate-fade-in">
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#2BB673]/15 text-[#1D7E4E]">
+                <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white">
                   Activity Receipts
                 </span>
-                <span className="text-xs text-[#1A2332]/60 font-semibold">
+                <span className="text-xs text-[#0F172A]/60 font-semibold">
                   Proof & History
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-heading text-[#1A2332] tracking-tight mt-1">
+              <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0F172A] tracking-tight mt-1">
                 KIVO Activity & Proof Timeline
               </h1>
-              <p className="text-sm sm:text-base text-[#1A2332]/75 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#0F172A]/75 leading-relaxed font-normal">
                 Every action taken by KIVO records why it was done, when it completed, and verified proof that it succeeded.
               </p>
             </div>
@@ -599,18 +597,20 @@ export default function App() {
         usersList={users}
       />
 
-      {/* Footer */}
-      <footer className="mt-12 py-6 border-t border-[#E8E0D5] text-center text-xs text-[#1A2332]/60 bg-[#F5EDE3]/40">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-2 font-semibold text-[#1A2332]">
-            <span className="w-2 h-2 rounded-full bg-[#2BB673]" />
-            <span>KIVO • Goal Execution Engine</span>
+      {/* Footer - Quieter and only shown on Home screen as requested */}
+      {currentTab === 'home' && (
+        <footer className="mt-12 py-6 border-t border-[#E7E0D5] text-center text-xs text-[#0F172A]/50 bg-[#F8F5F0]">
+          <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="flex items-center gap-2 font-semibold text-[#0F172A]/70">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C9A227]" />
+              <span>KIVO • Goal Execution Engine</span>
+            </div>
+            <p className="text-[#0F172A]/40 text-xs">
+              Tell KIVO the goal. It helps you brainstorm, validate, and execute.
+            </p>
           </div>
-          <p className="text-[#1A2332]/60 text-xs">
-            "Don't manage the work. Give KIVO the goal."
-          </p>
-        </div>
-      </footer>
+        </footer>
+      )}
     </div>
   );
 }

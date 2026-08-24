@@ -98,26 +98,26 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
     switch (category) {
       case 'rule':
         return (
-          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#B33A3A]/15 text-[#B33A3A] border border-[#B33A3A]/25 flex items-center gap-1">
+          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#C45C26]/15 text-[#C45C26] border border-[#C45C26]/25 flex items-center gap-1">
             <Shield size={11} /> Enforced Rule
           </span>
         );
       case 'fact':
         return (
-          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#2BB673]/15 text-[#1D7E4E] border border-[#2BB673]/25 flex items-center gap-1">
+          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white flex items-center gap-1">
             <UserCheck size={11} /> Team Fact
           </span>
         );
       case 'decision':
         return (
-          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E8B923]/20 text-[#916705] border border-[#E8B923]/30 flex items-center gap-1">
-            <BookOpen size={11} /> Project Decision
+          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#C9A227]/20 text-[#0F172A] border border-[#C9A227]/30 flex items-center gap-1 font-bold">
+            <BookOpen size={11} /> Decision
           </span>
         );
       case 'preference':
       default:
         return (
-          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F5EDE3] text-[#1A2332]/80 border border-[#E8E0D5] flex items-center gap-1">
+          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F8F5F0] text-[#0F172A]/80 border border-[#E7E0D5] flex items-center gap-1">
             <Sparkles size={11} /> Preference
           </span>
         );
@@ -130,17 +130,17 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#2BB673]/15 text-[#1D7E4E]">
+            <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white">
               Team Memory
             </span>
-            <span className="text-xs text-[#1A2332]/60 font-semibold">
+            <span className="text-xs text-[#0F172A]/60 font-semibold">
               Rules & Knowledge
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-heading text-[#1A2332] tracking-tight mt-1">
+          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0F172A] tracking-tight mt-1">
             Team Knowledge & Rules
           </h1>
-          <p className="text-sm sm:text-base text-[#1A2332]/75 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#0F172A]/75 leading-relaxed font-normal">
             KIVO uses facts, team roles, and safety rules so it always knows who to assign tasks to and when to ask for your OK.
           </p>
         </div>
@@ -148,30 +148,30 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
         <button
           id="open-add-memory-btn"
           onClick={() => setShowAddModal(true)}
-          className="flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold bg-[#2BB673] hover:bg-[#249E63] text-[#1A2332] rounded-xl transition-all shadow-sm active:scale-95 cursor-pointer self-start sm:self-auto"
+          className="h-11 flex items-center gap-2 px-5 text-xs sm:text-sm font-bold bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer self-start sm:self-auto"
         >
-          <Plus size={16} />
+          <Plus size={18} />
           <span>Add Rule or Fact</span>
         </button>
       </div>
 
       {/* Quick Add Note Bar */}
-      <div className="bg-[#FFFFFF] border border-[#E8E0D5] rounded-2xl p-4 shadow-xs">
+      <div className="bg-[#FFFFFF] border border-[#E7E0D5] rounded-2xl p-4 shadow-xs">
         <form onSubmit={handleQuickAdd} className="flex flex-col sm:flex-row items-center gap-3">
-          <div className="flex items-center gap-2 flex-1 w-full">
-            <Compass size={20} className="text-[#2BB673] shrink-0" />
+          <div className="flex items-center gap-2.5 flex-1 w-full">
+            <Compass size={20} className="text-[#C9A227] shrink-0" />
             <input
               type="text"
               value={quickTitle}
               onChange={(e) => setQuickTitle(e.target.value)}
               placeholder="Quick add a rule or fact (e.g. 'All external tweets need Maya approval')..."
-              className="w-full bg-[#FDF9F3] border border-[#E8E0D5] rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium text-[#1A2332] placeholder-[#1A2332]/40 focus:outline-none focus:border-[#2BB673]"
+              className="w-full bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#C9A227] focus:bg-[#FFFFFF] transition-all"
             />
           </div>
           <button
             type="submit"
             disabled={!quickTitle.trim() || isSubmitting}
-            className="w-full sm:w-auto px-5 py-2.5 bg-[#1A2332] hover:bg-[#2C3B4E] disabled:opacity-40 text-white text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
+            className="w-full sm:w-auto px-5 py-2.5 bg-[#0F172A] hover:bg-[#1E293B] disabled:opacity-40 text-white text-xs font-bold rounded-xl transition-all shadow-xs cursor-pointer flex items-center justify-center gap-1.5 shrink-0 active:scale-95"
           >
             <Plus size={14} />
             <span>Save Note</span>
@@ -187,10 +187,10 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
             <button
               key={c.id}
               onClick={() => setSelectedCategory(c.id)}
-              className={`px-4 py-2 rounded-xl whitespace-nowrap transition-all cursor-pointer ${
+              className={`px-4 py-2.5 rounded-xl whitespace-nowrap transition-all cursor-pointer ${
                 selectedCategory === c.id
-                  ? 'bg-[#1A2332] text-white shadow-sm'
-                  : 'bg-[#F5EDE3] hover:bg-[#E8E0D5] text-[#1A2332]/80'
+                  ? 'bg-[#0F172A] text-white shadow-xs'
+                  : 'bg-[#FFFFFF] hover:bg-[#F8F5F0] text-[#0F172A]/80 border border-[#E7E0D5]'
               }`}
             >
               {c.label}
@@ -200,23 +200,23 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
 
         {/* Search Box */}
         <div className="relative w-full sm:w-64">
-          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#1A2332]/40" />
+          <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#0F172A]/40" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search rules & facts..."
-            className="w-full pl-9 pr-3 py-2 bg-[#FFFFFF] border border-[#E8E0D5] rounded-xl text-xs text-[#1A2332] placeholder-[#1A2332]/40 focus:outline-none focus:border-[#2BB673]"
+            className="w-full pl-9 pr-3.5 py-2.5 bg-[#FFFFFF] border border-[#E7E0D5] rounded-xl text-xs text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#C9A227]"
           />
         </div>
       </div>
 
       {/* Memory Cards Grid */}
       {filteredItems.length === 0 ? (
-        <div className="bg-[#FFFFFF] border border-[#E8E0D5] rounded-3xl p-10 text-center space-y-3">
-          <FileText size={32} className="mx-auto text-[#1A2332]/30" />
-          <h3 className="font-bold text-[#1A2332] text-base">No memory items found</h3>
-          <p className="text-xs text-[#1A2332]/60">
+        <div className="bg-[#FFFFFF] border border-[#E7E0D5] rounded-3xl p-12 text-center space-y-3 shadow-xs">
+          <FileText size={32} className="mx-auto text-[#0F172A]/30" />
+          <h3 className="font-bold text-[#0F172A] text-base">No memory items found</h3>
+          <p className="text-xs text-[#0F172A]/60 font-normal">
             {searchQuery ? 'Try clearing your search query.' : 'Add your first rule or fact to teach KIVO.'}
           </p>
         </div>
@@ -226,19 +226,19 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
             <div
               key={item.id}
               id={`memory-card-${item.id}`}
-              className="bg-[#FFFFFF] border border-[#E8E0D5] hover:border-[#2BB673]/60 rounded-3xl p-5 sm:p-6 shadow-sm space-y-3.5 flex flex-col justify-between transition-all group"
+              className="bg-[#FFFFFF] border border-[#E7E0D5] hover:border-[#C9A227]/70 rounded-3xl p-6 shadow-xs space-y-3.5 flex flex-col justify-between transition-all group"
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   {getCategoryBadge(item.category)}
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-bold text-[#1A2332]/50">
+                    <span className="text-[11px] font-bold text-[#0F172A]/50">
                       Confidence: {item.confidence}
                     </span>
                     {onDeleteMemory && (
                       <button
                         onClick={() => onDeleteMemory(item.id)}
-                        className="opacity-0 group-hover:opacity-100 p-1 text-[#1A2332]/40 hover:text-[#B33A3A] transition-all cursor-pointer"
+                        className="opacity-0 group-hover:opacity-100 p-1 text-[#0F172A]/40 hover:text-[#C45C26] transition-all cursor-pointer"
                         title="Delete rule"
                       >
                         <Trash2 size={14} />
@@ -247,21 +247,21 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                   </div>
                 </div>
 
-                <h3 className="font-bold text-[#1A2332] text-base sm:text-lg leading-snug">
+                <h3 className="font-heading font-bold text-[#0F172A] text-base sm:text-lg leading-snug">
                   {item.title}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-[#1A2332]/75 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#0F172A]/75 leading-relaxed font-normal">
                   {item.detail}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-[#E8E0D5] flex items-center justify-between text-xs text-[#1A2332]/60">
-                <div className="flex items-center gap-1 font-semibold text-[#1A2332]">
+              <div className="pt-3.5 border-t border-[#E7E0D5] flex items-center justify-between text-xs text-[#0F172A]/60">
+                <div className="flex items-center gap-1 font-semibold text-[#0F172A]">
                   <span>Owner: </span>
                   <span>{item.owner || 'Workspace'}</span>
                 </div>
-                <span className="truncate max-w-[200px] text-[#1A2332]/50">
+                <span className="truncate max-w-[200px] text-[#0F172A]/50">
                   Source: {item.source}
                 </span>
               </div>
@@ -273,19 +273,19 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
       {/* Add Memory Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[#FFFFFF] border border-[#E8E0D5] rounded-3xl p-6 sm:p-7 w-full max-w-lg shadow-2xl space-y-4">
-            <h3 className="font-heading text-xl text-[#1A2332]">
+          <div className="bg-[#FFFFFF] border border-[#E7E0D5] rounded-3xl p-7 w-full max-w-lg shadow-2xl space-y-4">
+            <h3 className="font-heading font-extrabold text-xl text-[#0F172A]">
               Add Knowledge or Safety Rule
             </h3>
-            <form onSubmit={handleModalAdd} className="space-y-3.5 text-xs">
+            <form onSubmit={handleModalAdd} className="space-y-4 text-xs">
               <div>
-                <label className="font-bold text-[#1A2332] block mb-1">
+                <label className="font-bold text-[#0F172A] block mb-1.5">
                   Type of Knowledge
                 </label>
                 <select
                   value={newCategory}
                   onChange={(e) => setNewCategory(e.target.value as any)}
-                  className="w-full p-3 bg-[#FDF9F3] border border-[#E8E0D5] rounded-xl text-xs font-semibold text-[#1A2332]"
+                  className="w-full p-3 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-xs font-semibold text-[#0F172A] focus:outline-none focus:border-[#C9A227]"
                 >
                   <option value="rule">Security / Approval Rule</option>
                   <option value="fact">Team Responsibility Fact</option>
@@ -295,7 +295,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
               </div>
 
               <div>
-                <label className="font-bold text-[#1A2332] block mb-1">
+                <label className="font-bold text-[#0F172A] block mb-1.5">
                   Title
                 </label>
                 <input
@@ -304,12 +304,12 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="e.g. Public announcements must be approved by Maya"
-                  className="w-full p-3 bg-[#FDF9F3] border border-[#E8E0D5] rounded-xl text-sm font-medium text-[#1A2332] focus:outline-none focus:border-[#2BB673]"
+                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#C9A227] focus:bg-[#FFFFFF] transition-all"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-[#1A2332] block mb-1">
+                <label className="font-bold text-[#0F172A] block mb-1.5">
                   Explanation
                 </label>
                 <textarea
@@ -318,22 +318,22 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                   value={newDetail}
                   onChange={(e) => setNewDetail(e.target.value)}
                   placeholder="Explain what KIVO should know or enforce..."
-                  className="w-full p-3 bg-[#FDF9F3] border border-[#E8E0D5] rounded-xl text-sm font-medium text-[#1A2332] focus:outline-none focus:border-[#2BB673]"
+                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#C9A227] focus:bg-[#FFFFFF] transition-all"
                 />
               </div>
 
-              <div className="flex justify-end gap-2.5 pt-3">
+              <div className="flex justify-end gap-3 pt-3">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-4 py-2 text-xs font-bold text-[#1A2332]/70 hover:bg-[#F5EDE3] rounded-xl cursor-pointer"
+                  className="px-4 py-2.5 text-xs font-semibold text-[#0F172A]/70 hover:text-[#0F172A] rounded-xl cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2.5 font-bold text-xs bg-[#2BB673] hover:bg-[#249E63] text-[#1A2332] rounded-xl shadow-sm cursor-pointer disabled:opacity-50"
+                  className="px-6 py-3 font-bold text-xs bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] rounded-xl shadow-xs cursor-pointer disabled:opacity-50 active:scale-95 transition-all"
                 >
                   Save to Memory
                 </button>

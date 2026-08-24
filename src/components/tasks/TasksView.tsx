@@ -5,6 +5,7 @@ import {
   Plus,
   CheckCircle2,
   CheckSquare,
+  Sparkles,
 } from 'lucide-react';
 
 interface TasksViewProps {
@@ -12,6 +13,7 @@ interface TasksViewProps {
   users: User[];
   onUpdateTaskStatus: (taskId: string, status: TaskItem['status']) => Promise<void>;
   onCreateTask: (task: Partial<TaskItem>) => Promise<void>;
+  onOpenNewGoalModal?: () => void;
 }
 
 export const TasksView: React.FC<TasksViewProps> = ({
@@ -19,6 +21,7 @@ export const TasksView: React.FC<TasksViewProps> = ({
   users,
   onUpdateTaskStatus,
   onCreateTask,
+  onOpenNewGoalModal,
 }) => {
   const [filterAssignee, setFilterAssignee] = useState<string>('all');
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -54,24 +57,27 @@ export const TasksView: React.FC<TasksViewProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#2BB673]/15 text-[#1D7E4E]">
-              Team Tasks
+            <span className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#0F172A] text-white">
+              Delegation
+            </span>
+            <span className="text-xs font-semibold text-[#0F172A]/60">
+              Workspace Tasks
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-heading text-[#1A2332] tracking-tight mt-1">
+          <h1 className="text-2xl sm:text-3xl font-heading font-extrabold text-[#0F172A] tracking-tight mt-1">
             Tasks KIVO gave the team
           </h1>
-          <p className="text-sm sm:text-base text-[#1A2332]/75 leading-relaxed">
+          <p className="text-sm sm:text-base text-[#0F172A]/75 leading-relaxed">
             KIVO finds the work that still needs to be done and gives clear tasks to people.
           </p>
         </div>
 
-        {/* Dropdown and + New Task button on the same clean horizontal row */}
+        {/* Dropdown and + New Task button with matching heights */}
         <div className="flex items-center gap-3 self-start sm:self-auto shrink-0">
           <select
             value={filterAssignee}
             onChange={(e) => setFilterAssignee(e.target.value)}
-            className="h-10 px-3.5 text-xs sm:text-sm font-semibold bg-[#FFFFFF] border border-[#E8E0D5] rounded-xl text-[#1A2332] focus:outline-none cursor-pointer shadow-xs"
+            className="h-11 px-4 text-xs sm:text-sm font-semibold bg-[#FFFFFF] border border-[#E7E0D5] rounded-xl text-[#0F172A] focus:outline-none focus:border-[#C9A227] cursor-pointer shadow-xs"
           >
             <option value="all">Everyone</option>
             {users.map((u) => (
@@ -84,9 +90,9 @@ export const TasksView: React.FC<TasksViewProps> = ({
           <button
             id="open-create-task-btn"
             onClick={() => setShowCreateModal(true)}
-            className="h-10 flex items-center gap-2 px-4 text-xs sm:text-sm font-bold bg-[#2BB673] hover:bg-[#249E63] text-[#1A2332] rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer whitespace-nowrap"
+            className="h-11 flex items-center gap-2 px-5 text-xs sm:text-sm font-bold bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer whitespace-nowrap"
           >
-            <Plus size={16} />
+            <Plus size={18} />
             <span>New Task</span>
           </button>
         </div>
@@ -102,7 +108,7 @@ export const TasksView: React.FC<TasksViewProps> = ({
               <div
                 key={task.id}
                 id={`task-item-${task.id}`}
-                className="bg-[#FFFFFF] border border-[#E8E0D5] hover:border-[#2BB673]/60 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all"
+                className="bg-[#FFFFFF] border border-[#E7E0D5] hover:border-[#C9A227]/70 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all"
               >
                 <div className="flex items-start gap-4 flex-1">
                   <button
@@ -110,10 +116,10 @@ export const TasksView: React.FC<TasksViewProps> = ({
                     onClick={() =>
                       onUpdateTaskStatus(task.id, isDone ? 'todo' : 'done')
                     }
-                    className={`w-7 h-7 rounded-xl border flex items-center justify-center shrink-0 mt-0.5 transition-colors cursor-pointer ${
+                    className={`w-7 h-7 rounded-xl border flex items-center justify-center shrink-0 mt-0.5 transition-colors cursor-pointer active:scale-95 ${
                       isDone
-                        ? 'bg-[#2BB673] border-[#2BB673] text-[#1A2332]'
-                        : 'border-[#E8E0D5] hover:border-[#2BB673] text-transparent hover:text-[#2BB673]'
+                        ? 'bg-[#2A9D8F] border-[#2A9D8F] text-white'
+                        : 'border-[#E7E0D5] hover:border-[#2A9D8F] text-transparent hover:text-[#2A9D8F]'
                     }`}
                   >
                     <CheckCircle2 size={18} />
@@ -124,8 +130,8 @@ export const TasksView: React.FC<TasksViewProps> = ({
                       <h3
                         className={`font-bold text-base sm:text-lg leading-snug ${
                           isDone
-                            ? 'line-through text-[#1A2332]/40'
-                            : 'text-[#1A2332]'
+                            ? 'line-through text-[#0F172A]/40'
+                            : 'text-[#0F172A]'
                         }`}
                       >
                         {task.title}
@@ -134,32 +140,30 @@ export const TasksView: React.FC<TasksViewProps> = ({
                       <span
                         className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
                           task.priority === 'urgent' || task.priority === 'high'
-                            ? 'bg-[#B33A3A]/15 text-[#B33A3A]'
-                            : 'bg-[#F5EDE3] text-[#1A2332]/70'
+                            ? 'bg-[#C45C26]/15 text-[#C45C26]'
+                            : 'bg-[#F8F5F0] text-[#0F172A]/70 border border-[#E7E0D5]'
                         }`}
                       >
                         {task.priority === 'urgent' ? 'Urgent' : task.priority === 'high' ? 'High' : 'Normal'}
                       </span>
                     </div>
 
-                    <p className="text-xs sm:text-sm text-[#1A2332]/75 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#0F172A]/75 leading-relaxed font-normal">
                       {task.description}
                     </p>
 
-                    <div className="flex items-center flex-wrap gap-3 pt-1 text-xs text-[#1A2332]/60">
-                      <div className="flex items-center gap-1.5 font-semibold text-[#1A2332]">
-                        <img
-                          src={task.assignee?.avatar}
-                          alt={task.assignee?.name}
-                          className="w-5 h-5 rounded-full object-cover"
-                        />
+                    <div className="flex items-center flex-wrap gap-3 pt-1 text-xs text-[#0F172A]/60">
+                      <div className="flex items-center gap-1.5 font-semibold text-[#0F172A]">
+                        <span className="w-5 h-5 rounded-full bg-[#E7E0D5] flex items-center justify-center text-[10px] font-bold text-[#0F172A]">
+                          {task.assignee?.name?.charAt(0) || 'U'}
+                        </span>
                         <span>{task.assignee?.name}</span>
                       </div>
 
                       <span>•</span>
                       <span>Due: {task.deadline}</span>
                       <span>•</span>
-                      <span className="text-[#1A2332]/50">
+                      <span className="text-[#0F172A]/50">
                         Source: {task.source}
                       </span>
                     </div>
@@ -173,12 +177,12 @@ export const TasksView: React.FC<TasksViewProps> = ({
                     onChange={(e) =>
                       onUpdateTaskStatus(task.id, e.target.value as any)
                     }
-                    className={`px-4 py-2 text-xs sm:text-sm font-bold border rounded-xl focus:outline-none cursor-pointer ${
+                    className={`px-4 py-2.5 text-xs sm:text-sm font-bold border rounded-xl focus:outline-none cursor-pointer ${
                       isDone
-                        ? 'bg-[#2BB673]/15 text-[#1D7E4E] border-[#2BB673]/30'
+                        ? 'bg-[#2A9D8F]/15 text-[#2A9D8F] border-[#2A9D8F]/30'
                         : task.status === 'in_progress'
-                        ? 'bg-[#E8B923]/15 text-[#916705] border-[#E8B923]/30'
-                        : 'bg-[#F5EDE3] text-[#1A2332] border-[#E8E0D5]'
+                        ? 'bg-[#C9A227]/15 text-[#0F172A] border-[#C9A227]/30'
+                        : 'bg-[#F8F5F0] text-[#0F172A] border-[#E7E0D5]'
                     }`}
                   >
                     <option value="todo">To Do</option>
@@ -191,18 +195,29 @@ export const TasksView: React.FC<TasksViewProps> = ({
             );
           })
         ) : (
-          <div className="p-10 sm:p-12 bg-[#FFFFFF] rounded-3xl border border-[#E8E0D5] text-center space-y-4 shadow-xs">
-            <div className="w-16 h-16 rounded-3xl bg-[#2BB673]/15 text-[#2BB673] flex items-center justify-center mx-auto shadow-2xs">
-              <CheckSquare size={36} />
+          <div className="p-12 sm:p-16 bg-[#FFFFFF] rounded-3xl border border-[#E7E0D5] text-center space-y-5 shadow-xs">
+            <div className="w-16 h-16 rounded-3xl bg-[#F8F5F0] border border-[#E7E0D5] text-[#0F172A] flex items-center justify-center mx-auto shadow-2xs">
+              <CheckSquare size={32} className="text-[#C9A227]" />
             </div>
-            <div className="space-y-1 max-w-md mx-auto">
-              <h3 className="font-heading text-xl sm:text-2xl text-[#1A2332]">
+            <div className="space-y-1.5 max-w-md mx-auto">
+              <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-[#0F172A]">
                 No tasks yet.
               </h3>
-              <p className="text-sm text-[#1A2332]/70 leading-relaxed">
-                Give KIVO a goal and it will create them.
+              <p className="text-sm text-[#0F172A]/70 leading-relaxed font-normal">
+                Give KIVO a goal and it will break down the required steps and delegate team tasks automatically.
               </p>
             </div>
+            {onOpenNewGoalModal && (
+              <div className="pt-2">
+                <button
+                  onClick={onOpenNewGoalModal}
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] font-bold text-sm rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer"
+                >
+                  <Sparkles size={16} />
+                  <span>Give KIVO a Goal</span>
+                </button>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -210,13 +225,13 @@ export const TasksView: React.FC<TasksViewProps> = ({
       {/* Modal for manual task creation */}
       {showCreateModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
-          <div className="bg-[#FFFFFF] border border-[#E8E0D5] rounded-3xl p-6 sm:p-7 w-full max-w-lg shadow-2xl space-y-4">
-            <h3 className="font-heading text-xl text-[#1A2332]">
+          <div className="bg-[#FFFFFF] border border-[#E7E0D5] rounded-3xl p-7 w-full max-w-lg shadow-2xl space-y-5">
+            <h3 className="font-heading font-extrabold text-xl text-[#0F172A]">
               Create New Task
             </h3>
-            <form onSubmit={handleCreate} className="space-y-3.5 text-xs">
+            <form onSubmit={handleCreate} className="space-y-4 text-xs">
               <div>
-                <label className="font-bold text-[#1A2332] block mb-1">
+                <label className="font-bold text-[#0F172A] block mb-1.5">
                   Task Title
                 </label>
                 <input
@@ -225,12 +240,12 @@ export const TasksView: React.FC<TasksViewProps> = ({
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="e.g. Test smart contract constructor arguments"
-                  className="w-full p-3 bg-[#FDF9F3] border border-[#E8E0D5] rounded-xl text-sm font-medium text-[#1A2332] focus:outline-none focus:border-[#2BB673]"
+                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#C9A227] focus:bg-[#FFFFFF] transition-all"
                 />
               </div>
 
               <div>
-                <label className="font-bold text-[#1A2332] block mb-1">
+                <label className="font-bold text-[#0F172A] block mb-1.5">
                   What needs to be done?
                 </label>
                 <textarea
@@ -238,19 +253,19 @@ export const TasksView: React.FC<TasksViewProps> = ({
                   value={newDesc}
                   onChange={(e) => setNewDesc(e.target.value)}
                   placeholder="Explain requirements clearly..."
-                  className="w-full p-3 bg-[#FDF9F3] border border-[#E8E0D5] rounded-xl text-sm font-medium text-[#1A2332] focus:outline-none focus:border-[#2BB673]"
+                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#C9A227] focus:bg-[#FFFFFF] transition-all"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3.5">
                 <div>
-                  <label className="font-bold text-[#1A2332] block mb-1">
+                  <label className="font-bold text-[#0F172A] block mb-1.5">
                     Assignee
                   </label>
                   <select
                     value={newAssigneeId}
                     onChange={(e) => setNewAssigneeId(e.target.value)}
-                    className="w-full p-2.5 bg-[#FDF9F3] border border-[#E8E0D5] rounded-xl text-xs font-semibold text-[#1A2332]"
+                    className="w-full p-3 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-xs font-semibold text-[#0F172A] focus:outline-none focus:border-[#C9A227]"
                   >
                     {users.map((u) => (
                       <option key={u.id} value={u.id}>
@@ -261,13 +276,13 @@ export const TasksView: React.FC<TasksViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="font-bold text-[#1A2332] block mb-1">
+                  <label className="font-bold text-[#0F172A] block mb-1.5">
                     Tool
                   </label>
                   <select
                     value={newTool}
                     onChange={(e) => setNewTool(e.target.value)}
-                    className="w-full p-2.5 bg-[#FDF9F3] border border-[#E8E0D5] rounded-xl text-xs font-semibold text-[#1A2332]"
+                    className="w-full p-3 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-xs font-semibold text-[#0F172A] focus:outline-none focus:border-[#C9A227]"
                   >
                     <option value="github">GitHub</option>
                     <option value="discord">Discord</option>
@@ -278,17 +293,17 @@ export const TasksView: React.FC<TasksViewProps> = ({
                 </div>
               </div>
 
-              <div className="flex justify-end gap-2.5 pt-3">
+              <div className="flex justify-end items-center gap-3 pt-3">
                 <button
                   type="button"
                   onClick={() => setShowCreateModal(false)}
-                  className="px-3 py-2 text-xs font-semibold text-[#1A2332]/60 hover:text-[#1A2332] transition-colors cursor-pointer bg-transparent border-0"
+                  className="px-4 py-2.5 text-xs font-semibold text-[#0F172A]/60 hover:text-[#0F172A] transition-colors cursor-pointer bg-transparent border-0"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 font-bold text-xs bg-[#2BB673] hover:bg-[#249E63] text-[#1A2332] rounded-xl cursor-pointer shadow-xs"
+                  className="px-6 py-3 font-bold text-xs bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] rounded-xl cursor-pointer shadow-xs active:scale-95 transition-all"
                 >
                   Create Task
                 </button>

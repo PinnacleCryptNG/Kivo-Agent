@@ -1,0 +1,6 @@
+{
+  "name": "KIVO - Autonomous Outcome & Operations Agent",
+  "description": "Radically simple AI agent that turns high-level goals into completed work across GitHub, Discord, Notion, X, and Calendar with planning, automated tasks, human approvals, and verified proof.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

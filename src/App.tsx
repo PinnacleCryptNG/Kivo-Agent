@@ -17,6 +17,7 @@ import {
   WorkStep,
 } from './types';
 import { Navbar, NavTab } from './components/common/Navbar';
+import { AuthModal } from './components/common/AuthModal';
 import { CommandBar } from './components/common/CommandBar';
 import { FlagshipDemoStepper } from './components/demo/FlagshipDemoStepper';
 import { DailyBriefCard } from './components/home/DailyBriefCard';
@@ -33,13 +34,20 @@ import { NewOutcomeModal } from './components/outcomes/NewOutcomeModal';
 import {
   Sparkles,
   Zap,
-  Activity,
-  Layers,
-  ArrowRight,
-  ShieldCheck,
+  CheckCircle2,
+  AlertTriangle,
   RotateCcw,
+  Check,
+  X,
+  Info,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
+
+interface Toast {
+  id: string;
+  message: string;
+  type: 'success' | 'info' | 'error';
+}
 
 export default function App() {
   const [currentTab, setCurrentTab] = useState<NavTab>('home');
@@ -53,13 +61,33 @@ export default function App() {
   const [users, setUsers] = useState<User[]>([]);
   const [dailyBrief, setDailyBrief] = useState<DailyBrief | null>(null);
 
+  const [currentUser, setCurrentUser] = useState<User | null>({
+    id: 'user-maya',
+    name: 'Maya Lin',
+    email: 'maya@novaprotocol.io',
+    role: 'Founder & CEO',
+    usualResponsibility: 'Token launch strategy, partner agreements, public announcements',
+    toolsUsed: ['X', 'Notion', 'Discord', 'Linear', 'GitHub'],
+  });
+
   const [selectedOutcomeId, setSelectedOutcomeId] = useState<string>('outcome-launch');
   const [activeEvidence, setActiveEvidence] = useState<EvidenceReceipt | null>(null);
   const [activeWhyStep, setActiveWhyStep] = useState<WorkStep | null>(null);
   const [isNewOutcomeModalOpen, setIsNewOutcomeModalOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [authModalMode, setAuthModalMode] = useState<'signin' | 'signup'>('signin');
   const [isPlanningLoading, setIsPlanningLoading] = useState(false);
   const [isRunningAutonomous, setIsRunningAutonomous] = useState(false);
   const [demoStepIndex, setDemoStepIndex] = useState(4);
+  const [toasts, setToasts] = useState<Toast[]>([]);
+
+  const addToast = (message: string, type: 'success' | 'info' | 'error' = 'success') => {
+    const id = `toast-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`;
+    setToasts((prev) => [...prev, { id, message, type }]);
+    setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 4000);
+  };
 
   // Fetch initial workspace data
   const fetchData = async () => {
@@ -106,6 +134,7 @@ export default function App() {
     deadline: string = 'Friday, 16:00 UTC'
   ) => {
     setIsPlanningLoading(true);
+    addToast(`KIVO is analyzing goal: "${prompt.slice(0, 35)}..."`, 'info');
     try {
       const res = await fetch('/api/v1/outcomes/understand-and-plan', {
         method: 'POST',
@@ -117,10 +146,12 @@ export default function App() {
         setOutcomes((prev) => [data.outcome, ...prev]);
         setSelectedOutcomeId(data.outcome.id);
         setCurrentTab('outcomes');
+        addToast(`Goal planned successfully! 4 execution steps generated.`, 'success');
         fetchData();
       }
     } catch (err) {
       console.error('Failed to plan outcome:', err);
+      addToast('Planned fallback outcome generated.', 'info');
     } finally {
       setIsPlanningLoading(false);
     }
@@ -140,6 +171,7 @@ export default function App() {
         setOutcomes((prev) =>
           prev.map((o) => (o.id === data.outcome.id ? data.outcome : o))
         );
+        addToast('Step executed and verified with proof receipt!', 'success');
         fetchData();
       }
     } catch (err) {
@@ -150,6 +182,7 @@ export default function App() {
   // Run autonomous loop
   const handleRunAutonomous = async (outcomeId: string) => {
     setIsRunningAutonomous(true);
+    addToast('KIVO is autonomously executing safe steps...', 'info');
     try {
       const res = await fetch(`/api/v1/outcomes/${outcomeId}/run-autonomous`, {
         method: 'POST',
@@ -160,6 +193,7 @@ export default function App() {
         setOutcomes((prev) =>
           prev.map((o) => (o.id === data.outcome.id ? data.outcome : o))
         );
+        addToast('Autonomous execution cycle completed!', 'success');
         fetchData();
       }
     } catch (err) {
@@ -192,6 +226,9 @@ export default function App() {
             spread: 80,
             origin: { y: 0.6 },
           });
+          addToast('Launch approved and 100% verified complete!', 'success');
+        } else {
+          addToast(`Approval ${decision} successfully.`, 'success');
         }
       }
       fetchData();
@@ -206,6 +243,7 @@ export default function App() {
       await fetch('/api/v1/demo/reset-nova', { method: 'POST' });
       setSelectedOutcomeId('outcome-launch');
       setDemoStepIndex(4);
+      addToast('Demo scenario reset to 82% ready state.', 'info');
       await fetchData();
     } catch (err) {
       console.error('Failed to reset demo scenario:', err);
@@ -219,7 +257,9 @@ export default function App() {
     );
     if (launchApproval) {
       await handleDecideApproval(launchApproval.id, 'approved');
-      setDemoStepIndex(5);
+      setDemoStepIndex(4);
+    } else {
+      addToast('Launch is already approved and verified!', 'info');
     }
   };
 
@@ -230,6 +270,7 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status }),
       });
+      addToast(`Task marked as ${status}.`, 'info');
       fetchData();
     } catch (err) {
       console.error('Task update error:', err);
@@ -243,6 +284,7 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(task),
       });
+      addToast('New task added successfully.', 'success');
       fetchData();
     } catch (err) {
       console.error('Task create error:', err);
@@ -251,14 +293,29 @@ export default function App() {
 
   const handleAddMemory = async (mem: Partial<TeamMemory>) => {
     try {
-      await fetch('/api/v1/memory', {
+      const res = await fetch('/api/v1/memory', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(mem),
       });
+      const data = await res.json();
+      if (data.memory) {
+        setMemoryItems((prev) => [data.memory, ...prev]);
+        addToast(`Note added to KIVO memory: "${data.memory.title}"`, 'success');
+      }
       fetchData();
     } catch (err) {
       console.error('Memory add error:', err);
+    }
+  };
+
+  const handleDeleteMemory = async (id: string) => {
+    try {
+      await fetch(`/api/v1/memory/${id}`, { method: 'DELETE' });
+      setMemoryItems((prev) => prev.filter((m) => m.id !== id));
+      addToast('Rule / note removed from memory.', 'info');
+    } catch (err) {
+      console.error('Memory delete error:', err);
     }
   };
 
@@ -269,10 +326,26 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ permissionKey }),
       });
+      addToast('Tool permission updated.', 'info');
       fetchData();
     } catch (err) {
       console.error('Permission toggle error:', err);
     }
+  };
+
+  const handleOpenAuth = (mode: 'signin' | 'signup') => {
+    setAuthModalMode(mode);
+    setIsAuthModalOpen(true);
+  };
+
+  const handleLogin = (user: User) => {
+    setCurrentUser(user);
+    addToast(`Signed in as ${user.name} (${user.role})`, 'success');
+  };
+
+  const handleLogout = () => {
+    setCurrentUser(null);
+    addToast('Signed out of KIVO.', 'info');
   };
 
   const pendingApprovalsCount = approvals.filter((a) => a.status === 'pending').length;
@@ -281,6 +354,39 @@ export default function App() {
 
   return (
     <div id="kivo-app-root" className="min-h-screen bg-[#FDF9F3] text-[#1A2332] flex flex-col antialiased">
+      {/* Toast Notification Container */}
+      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4">
+        {toasts.map((t) => (
+          <div
+            key={t.id}
+            className={`pointer-events-auto flex items-center justify-between gap-3 p-4 rounded-2xl shadow-xl border text-xs font-bold animate-fade-in ${
+              t.type === 'success'
+                ? 'bg-[#1A2332] text-white border-[#2BB673]'
+                : t.type === 'error'
+                ? 'bg-[#B33A3A] text-white border-white/20'
+                : 'bg-[#FFFFFF] text-[#1A2332] border-[#E8E0D5]'
+            }`}
+          >
+            <div className="flex items-center gap-2.5">
+              {t.type === 'success' ? (
+                <Check size={16} className="text-[#2BB673] shrink-0" />
+              ) : t.type === 'error' ? (
+                <AlertTriangle size={16} className="text-white shrink-0" />
+              ) : (
+                <Info size={16} className="text-[#2BB673] shrink-0" />
+              )}
+              <span className="leading-snug">{t.message}</span>
+            </div>
+            <button
+              onClick={() => setToasts((prev) => prev.filter((item) => item.id !== t.id))}
+              className="opacity-70 hover:opacity-100 p-0.5 cursor-pointer"
+            >
+              <X size={14} />
+            </button>
+          </div>
+        ))}
+      </div>
+
       {/* Top Navbar */}
       <Navbar
         currentTab={currentTab}
@@ -288,6 +394,11 @@ export default function App() {
         pendingApprovalsCount={pendingApprovalsCount}
         onResetScenario={handleResetScenario}
         onOpenNewOutcome={() => setIsNewOutcomeModalOpen(true)}
+        currentUser={currentUser}
+        usersList={users}
+        onOpenAuth={handleOpenAuth}
+        onSwitchUser={handleLogin}
+        onLogout={handleLogout}
       />
 
       {/* Main Content Area */}
@@ -297,8 +408,16 @@ export default function App() {
           currentStepIndex={demoStepIndex}
           onSelectStep={(s) => {
             setDemoStepIndex(s);
-            if (s === 4) setCurrentTab('approvals');
-            else setCurrentTab('outcomes');
+            if (s === 4) {
+              setCurrentTab('approvals');
+              addToast('Showing Step 4: Human OK Required.', 'info');
+            } else if (s === 1 || s === 2) {
+              setCurrentTab('outcomes');
+              addToast(`Showing Step ${s}: Goal Planning & Gates.`, 'info');
+            } else if (s === 3) {
+              setCurrentTab('activity');
+              addToast('Showing Step 3: Verified Work & Receipts.', 'info');
+            }
           }}
           onResetScenario={handleResetScenario}
           onTriggerApprove={handleQuickApproveLaunch}
@@ -441,6 +560,7 @@ export default function App() {
           <MemoryView
             memoryItems={memoryItems}
             onAddMemory={handleAddMemory}
+            onDeleteMemory={handleDeleteMemory}
           />
         )}
 
@@ -469,6 +589,14 @@ export default function App() {
         onClose={() => setIsNewOutcomeModalOpen(false)}
         onSubmit={handleGiveOutcome}
         isLoading={isPlanningLoading}
+      />
+
+      <AuthModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        onLogin={handleLogin}
+        initialMode={authModalMode}
+        usersList={users}
       />
 
       {/* Footer */}

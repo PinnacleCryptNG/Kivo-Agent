@@ -1456,6 +1456,52 @@ app.post('/api/v1/memory', (req, res) => {
   res.json({ memory: newMem });
 });
 
+app.delete('/api/v1/memory/:id', (req, res) => {
+  const { id } = req.params;
+  teamMemory = teamMemory.filter((m) => m.id !== id);
+  res.json({ success: true, memory: teamMemory });
+});
+
+app.put('/api/v1/memory/:id', (req, res) => {
+  const { id } = req.params;
+  const memIndex = teamMemory.findIndex((m) => m.id === id);
+  if (memIndex === -1) return res.status(404).json({ error: 'Memory not found' });
+  teamMemory[memIndex] = { ...teamMemory[memIndex], ...req.body };
+  res.json({ memory: teamMemory[memIndex] });
+});
+
+// Auth Routes (Login, Signup, Switch Persona)
+app.post('/api/v1/auth/login', (req, res) => {
+  const { email, password, personaId } = req.body;
+  if (personaId) {
+    const persona = SEED_USERS.find((u) => u.id === personaId);
+    if (persona) return res.json({ user: persona, token: `demo-token-${persona.id}` });
+  }
+  const user = SEED_USERS.find((u) => u.email.toLowerCase() === (email || '').toLowerCase()) || {
+    id: `user-${Date.now()}`,
+    name: email ? email.split('@')[0] : 'Maya Lin',
+    email: email || 'user@novaprotocol.io',
+    role: 'Team Member',
+    usualResponsibility: 'Workspace Collaborator',
+    toolsUsed: ['Notion', 'Discord', 'GitHub'],
+  };
+  res.json({ user, token: `token-${user.id}` });
+});
+
+app.post('/api/v1/auth/signup', (req, res) => {
+  const { name, email, role } = req.body;
+  const newUser: User = {
+    id: `user-${Date.now()}`,
+    name: name || 'Team Member',
+    email: email || 'member@novaprotocol.io',
+    role: role || 'Contributor',
+    usualResponsibility: 'Outcome Execution & Review',
+    toolsUsed: ['GitHub', 'Discord', 'Notion', 'Calendar'],
+  };
+  SEED_USERS.push(newUser);
+  res.json({ user: newUser, token: `token-${newUser.id}` });
+});
+
 // Activity Timeline & Evidence
 app.get('/api/v1/activity', (req, res) => {
   res.json({ logs: agentLogs, evidence: evidenceStore });

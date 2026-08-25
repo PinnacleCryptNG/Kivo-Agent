@@ -60,7 +60,7 @@ export const ToolBadge: React.FC<ToolBadgeProps> = ({
         return {
           label: 'KIVO Engine',
           icon: Layers,
-          bg: 'bg-[#2BB673]/15 text-[#1D7E4E] border-[#2BB673]/30',
+          bg: 'bg-[#F8F5F0] text-[#0F172A] border-[#E7E0D5]',
         };
     }
   };
@@ -91,30 +91,30 @@ export const PermissionPill: React.FC<{ level: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRIT
   switch (level) {
     case 'LOW':
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-bold bg-[#3A9B6E]/15 text-[#1D7E4E] border border-[#3A9B6E]/30 rounded-full">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#3A9B6E]" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-bold bg-[#2A9D8F]/15 text-[#2A9D8F] border border-[#2A9D8F]/30 rounded-full">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#2A9D8F]" />
           Safe (KIVO runs)
         </span>
       );
     case 'MEDIUM':
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-bold bg-[#E8B923]/20 text-[#916705] border border-[#E8B923]/30 rounded-full">
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-bold bg-[#E8B923]/20 text-[#0F172A] border border-[#E8B923]/40 rounded-full">
           <span className="w-1.5 h-1.5 rounded-full bg-[#E8B923]" />
           Internal Prep
         </span>
       );
     case 'HIGH':
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-bold bg-[#B33A3A]/15 text-[#B33A3A] border border-[#B33A3A]/30 rounded-full">
-          <ShieldAlert size={12} className="text-[#B33A3A]" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-bold bg-[#C45C26]/15 text-[#C45C26] border border-[#C45C26]/30 rounded-full">
+          <ShieldAlert size={12} className="text-[#C45C26]" />
           Needs Your OK
         </span>
       );
     case 'CRITICAL':
     default:
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-bold bg-[#B33A3A]/20 text-[#B33A3A] border border-[#B33A3A]/40 rounded-full">
-          <ShieldAlert size={12} className="text-[#B33A3A]" />
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-bold bg-[#C45C26]/20 text-[#C45C26] border border-[#C45C26]/40 rounded-full">
+          <ShieldAlert size={12} className="text-[#C45C26]" />
           Restricted
         </span>
       );

@@ -143,8 +143,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         {/* Modal Header */}
         <div className="flex items-center justify-between px-7 py-6 border-b border-[#E7E0D5] bg-[#F8F5F0]">
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-[#0F172A] text-[#C9A227] flex items-center justify-center font-bold shadow-xs">
-              <Compass size={22} className="text-[#C9A227]" />
+            <div className="w-11 h-11 rounded-2xl bg-[#0F172A] text-[#E8B923] flex items-center justify-center font-bold shadow-xs">
+              <Compass size={22} className="text-[#E8B923]" />
             </div>
             <div>
               <h3 className="font-heading font-extrabold text-xl text-[#0F172A]">
@@ -221,7 +221,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
-                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#C9A227] focus:bg-[#FFFFFF] transition-all"
+                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#E8B923] focus:bg-[#FFFFFF] transition-all"
                 />
               </div>
 
@@ -236,7 +236,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
-                    className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#C9A227] focus:bg-[#FFFFFF] pr-11 transition-all"
+                    className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#E8B923] focus:bg-[#FFFFFF] pr-11 transition-all"
                   />
                   <button
                     type="button"
@@ -252,7 +252,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 id="signin-submit-btn"
                 type="submit"
                 disabled={loading}
-                className="w-full mt-2 h-12 bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] font-bold text-sm rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full mt-2 h-12 bg-[#E8B923] hover:bg-[#D4A618] text-[#0F172A] font-bold text-sm rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 <span>{loading ? 'Signing in...' : 'Sign In'}</span>
                 <ArrowRight size={16} />
@@ -271,7 +271,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your full name"
-                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#C9A227] focus:bg-[#FFFFFF] transition-all"
+                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#E8B923] focus:bg-[#FFFFFF] transition-all"
                 />
               </div>
 
@@ -286,7 +286,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
-                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#C9A227] focus:bg-[#FFFFFF] transition-all"
+                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#E8B923] focus:bg-[#FFFFFF] transition-all"
                 />
               </div>
 
@@ -300,7 +300,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
                   placeholder="e.g. Founder, Product Lead, Engineer"
-                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#C9A227] focus:bg-[#FFFFFF] transition-all"
+                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#E8B923] focus:bg-[#FFFFFF] transition-all"
                 />
               </div>
 
@@ -315,7 +315,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Create a password"
-                    className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#C9A227] focus:bg-[#FFFFFF] pr-11 transition-all"
+                    className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#E8B923] focus:bg-[#FFFFFF] pr-11 transition-all"
                   />
                   <button
                     type="button"
@@ -331,7 +331,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 id="signup-submit-btn"
                 type="submit"
                 disabled={loading}
-                className="w-full mt-2 h-12 bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] font-bold text-sm rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
+                className="w-full mt-2 h-12 bg-[#E8B923] hover:bg-[#D4A618] text-[#0F172A] font-bold text-sm rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2"
               >
                 <span>{loading ? 'Creating...' : 'Create Account'}</span>
                 <CheckCircle2 size={16} />
@@ -343,7 +343,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {usersList.length > 0 && (
             <div className="pt-5 border-t border-[#E7E0D5]">
               <div className="flex items-center gap-2 text-xs font-bold text-[#0F172A]/70 mb-3">
-                <Users size={14} className="text-[#C9A227]" />
+                <Users size={14} className="text-[#E8B923]" />
                 <span>Or switch to a team persona:</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -352,13 +352,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     key={u.id}
                     type="button"
                     onClick={() => handleQuickSelectPersona(u)}
-                    className="flex items-center gap-2.5 p-2.5 rounded-xl border border-[#E7E0D5] bg-[#F8F5F0] hover:bg-[#E7E0D5]/60 hover:border-[#C9A227] text-left transition-all cursor-pointer group"
+                    className="flex items-center gap-2.5 p-2.5 rounded-xl border border-[#E7E0D5] bg-[#F8F5F0] hover:bg-[#E7E0D5]/60 hover:border-[#E8B923] text-left transition-all cursor-pointer group"
                   >
                     <div className="w-8 h-8 rounded-full bg-[#FFFFFF] border border-[#E7E0D5] flex items-center justify-center text-xs font-bold text-[#0F172A]">
                       {u.name.charAt(0)}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="text-xs font-bold text-[#0F172A] truncate group-hover:text-[#C9A227]">
+                      <div className="text-xs font-bold text-[#0F172A] truncate group-hover:text-[#E8B923]">
                         {u.name}
                       </div>
                       <div className="text-[10px] text-[#0F172A]/60 truncate">

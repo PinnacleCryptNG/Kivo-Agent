@@ -23,7 +23,7 @@ export const WhyDialog: React.FC<WhyDialogProps> = ({ step, onClose }) => {
       >
         <div className="flex items-center justify-between px-6 sm:px-7 py-5 border-b border-[#E7E0D5] bg-[#F8F5F0]">
           <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-2xl bg-[#C9A227] text-[#0F172A] flex items-center justify-center font-bold shadow-xs">
+            <div className="w-10 h-10 rounded-2xl bg-[#E8B923] text-[#0F172A] flex items-center justify-center font-bold shadow-xs">
               <Sparkles size={20} className="text-[#0F172A]" />
             </div>
             <div>
@@ -56,7 +56,7 @@ export const WhyDialog: React.FC<WhyDialogProps> = ({ step, onClose }) => {
 
           <div className="space-y-3">
             <div className="flex items-start gap-3.5 p-4 bg-[#F8F5F0] border border-[#E7E0D5] rounded-2xl">
-              <UserCheck size={20} className="text-[#C9A227] shrink-0 mt-0.5" />
+              <UserCheck size={20} className="text-[#E8B923] shrink-0 mt-0.5" />
               <div>
                 <h4 className="text-xs font-bold text-[#0F172A] mb-1">
                   Why this person & tool?

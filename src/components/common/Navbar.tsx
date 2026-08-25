@@ -67,8 +67,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => onSelectTab('home')}
               className="flex items-center gap-3.5 cursor-pointer group"
             >
-              <div className="w-10 h-10 rounded-2xl bg-[#0F172A] text-[#C9A227] flex items-center justify-center font-bold text-xl shadow-xs group-hover:scale-105 transition-transform">
-                <Compass size={22} className="text-[#C9A227]" />
+              <div className="w-10 h-10 rounded-2xl bg-[#0F172A] text-[#E8B923] flex items-center justify-center font-bold text-xl shadow-xs group-hover:scale-105 transition-transform">
+                <Compass size={22} className="text-[#E8B923]" />
               </div>
               <div className="flex items-center gap-2">
                 <span className="font-heading font-extrabold text-2xl sm:text-3xl tracking-tight text-[#0F172A]">
@@ -178,7 +178,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               id="nav-new-outcome-btn"
               onClick={onOpenNewOutcome}
-              className="h-11 flex items-center gap-2 px-5 text-sm font-bold bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer"
+              className="h-11 flex items-center gap-2 px-5 text-sm font-bold bg-[#E8B923] hover:bg-[#D4A618] text-[#0F172A] rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer"
               title="Give KIVO a New Goal"
             >
               <Plus size={18} className="text-[#0F172A]" />
@@ -196,7 +196,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 {currentUser ? (
                   <span className="font-bold text-sm text-[#0F172A]">
-                    {currentUser.name ? currentUser.name.charAt(0).toUpperCase() : 'M'}
+                    {currentUser.name ? currentUser.name.charAt(0).toUpperCase() : 'U'}
                   </span>
                 ) : (
                   <UserIcon size={18} className="text-[#0F172A]/70" />
@@ -218,35 +218,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <div className="text-xs text-[#0F172A]/60 truncate">
                           {currentUser.email}
                         </div>
-                        <div className="mt-1.5 inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#C9A227]/20 text-[#0F172A]">
-                          {currentUser.role}
-                        </div>
-                      </div>
-
-                      {usersList.length > 0 && onSwitchUser && (
-                        <div className="py-2 border-b border-[#E7E0D5]">
-                          <div className="px-4 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#0F172A]/50">
-                            Switch Active Persona
+                        {currentUser.role && (
+                          <div className="mt-1.5 inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#E8B923]/20 text-[#0F172A]">
+                            {currentUser.role}
                           </div>
-                          {usersList.slice(0, 4).map((u) => (
-                            <button
-                              key={u.id}
-                              onClick={() => {
-                                onSwitchUser(u);
-                                setShowAuthDropdown(false);
-                              }}
-                              className={`w-full px-4 py-1.5 text-left text-xs font-semibold hover:bg-[#F8F5F0] flex items-center justify-between transition-colors cursor-pointer ${
-                                currentUser.id === u.id
-                                  ? 'text-[#0F172A] font-bold bg-[#E7E0D5]/50'
-                                  : 'text-[#0F172A]'
-                              }`}
-                            >
-                              <span className="truncate">{u.name}</span>
-                              {currentUser.id === u.id && <Check size={14} className="text-[#C9A227]" />}
-                            </button>
-                          ))}
-                        </div>
-                      )}
+                        )}
+                      </div>
 
                       <button
                         id="dropdown-signout-btn"
@@ -254,7 +231,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           if (onLogout) onLogout();
                           setShowAuthDropdown(false);
                         }}
-                        className="w-full px-4 py-2.5 text-left text-xs font-bold text-[#C45C26] hover:bg-[#C45C26]/10 flex items-center gap-2.5 transition-colors cursor-pointer"
+                        className="w-full px-4 py-3 text-left text-xs font-bold text-[#C45C26] hover:bg-[#C45C26]/10 flex items-center gap-2.5 transition-colors cursor-pointer"
                       >
                         <LogOut size={15} />
                         <span>Sign Out</span>
@@ -262,6 +239,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </>
                   ) : (
                     <>
+                      <div className="px-4 py-2 border-b border-[#E7E0D5]">
+                        <div className="text-xs font-bold text-[#0F172A]">Account</div>
+                        <div className="text-[11px] text-[#0F172A]/60">Sign in to save and orchestrate goals</div>
+                      </div>
                       <button
                         id="dropdown-signin-btn"
                         onClick={() => {
@@ -281,7 +262,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         }}
                         className="w-full px-4 py-2.5 text-left text-xs font-bold text-[#0F172A] hover:bg-[#F8F5F0] flex items-center gap-2.5 transition-colors cursor-pointer"
                       >
-                        <UserPlus size={15} className="text-[#C9A227]" />
+                        <UserPlus size={15} className="text-[#E8B923]" />
                         <span>Create account</span>
                       </button>
                     </>

@@ -116,7 +116,7 @@ export const OutcomeDetailView: React.FC<OutcomeDetailViewProps> = ({
                   id="run-autonomous-btn"
                   onClick={() => onRunAutonomous(outcome.id)}
                   disabled={isRunningAutonomous}
-                  className="flex items-center gap-2 px-5 py-3 text-xs sm:text-sm font-bold bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] rounded-xl shadow-xs transition-all disabled:opacity-50 cursor-pointer active:scale-95"
+                  className="flex items-center gap-2 px-5 py-3 text-xs sm:text-sm font-bold bg-[#E8B923] hover:bg-[#D4A618] text-[#0F172A] rounded-xl shadow-xs transition-all disabled:opacity-50 cursor-pointer active:scale-95"
                 >
                   <Play size={15} />
                   <span>{isRunningAutonomous ? 'KIVO Working...' : 'Run Auto Tasks'}</span>
@@ -232,14 +232,14 @@ export const OutcomeDetailView: React.FC<OutcomeDetailViewProps> = ({
             </div>
 
             <div className="p-4.5 rounded-2xl bg-[#F8F5F0] border border-[#E7E0D5] space-y-2.5">
-              <div className="flex items-center gap-2 font-bold text-xs uppercase text-[#C9A227]">
-                <AlertTriangle size={16} />
+              <div className="flex items-center gap-2 font-bold text-xs uppercase text-[#0F172A]">
+                <AlertTriangle size={16} className="text-[#E8B923]" />
                 <span>In Progress ({outcome.readinessSummary.needsWorkCount})</span>
               </div>
               <ul className="text-xs space-y-1.5 text-[#0F172A]/80">
                 {outcome.readinessSummary.needsWorkItems.map((item, i) => (
                   <li key={i} className="flex items-start gap-1.5">
-                    <span className="text-[#C9A227] font-bold shrink-0">•</span>
+                    <span className="text-[#E8B923] font-bold shrink-0">•</span>
                     <span>{item}</span>
                   </li>
                 ))}

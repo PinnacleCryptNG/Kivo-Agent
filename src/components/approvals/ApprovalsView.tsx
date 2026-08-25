@@ -123,7 +123,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
                         value={editContent}
                         onChange={(e) => setEditContent(e.target.value)}
                         rows={4}
-                        className="w-full p-4 bg-[#F8F5F0] border-2 border-[#C9A227] rounded-2xl text-sm font-medium text-[#0F172A] focus:outline-none leading-relaxed"
+                        className="w-full p-4 bg-[#F8F5F0] border-2 border-[#E8B923] rounded-2xl text-sm font-medium text-[#0F172A] focus:outline-none leading-relaxed"
                       />
                       <div className="flex items-center justify-end gap-2.5">
                         <button
@@ -134,7 +134,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
                         </button>
                         <button
                           onClick={() => handleSaveAndApprove(appr.id)}
-                          className="px-5 py-2.5 text-xs font-bold bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] rounded-xl shadow-xs active:scale-95 cursor-pointer"
+                          className="px-5 py-2.5 text-xs font-bold bg-[#E8B923] hover:bg-[#D4A618] text-[#0F172A] rounded-xl shadow-xs active:scale-95 cursor-pointer"
                         >
                           Save Changes & Approve
                         </button>
@@ -198,7 +198,7 @@ export const ApprovalsView: React.FC<ApprovalsViewProps> = ({
                     <button
                       id={`confirm-approval-btn-${appr.id}`}
                       onClick={() => handleQuickApprove(appr.id)}
-                      className="flex items-center gap-2 px-6 py-2.5 text-xs sm:text-sm font-bold bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer"
+                      className="flex items-center gap-2 px-6 py-2.5 text-xs sm:text-sm font-bold bg-[#E8B923] hover:bg-[#D4A618] text-[#0F172A] rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer"
                     >
                       <CheckCircle2 size={16} />
                       <span>Yes – Post It</span>

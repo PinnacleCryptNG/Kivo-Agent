@@ -33,7 +33,7 @@ export const ActiveOutcomesGrid: React.FC<ActiveOutcomesGridProps> = ({
         <button
           id="create-outcome-btn-grid"
           onClick={onOpenNewOutcomeModal}
-          className="h-11 flex items-center gap-2 px-5 text-sm font-bold bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] rounded-xl transition-all self-start sm:self-auto shadow-xs active:scale-95 cursor-pointer whitespace-nowrap"
+          className="h-11 flex items-center gap-2 px-5 text-sm font-bold bg-[#E8B923] hover:bg-[#D4A618] text-[#0F172A] rounded-xl transition-all self-start sm:self-auto shadow-xs active:scale-95 cursor-pointer whitespace-nowrap"
         >
           <Plus size={18} />
           <span>New Goal</span>
@@ -50,7 +50,7 @@ export const ActiveOutcomesGrid: React.FC<ActiveOutcomesGridProps> = ({
               key={outcome.id}
               id={`outcome-card-${outcome.id}`}
               onClick={() => onSelectOutcome(outcome.id)}
-              className="bg-[#FFFFFF] hover:bg-[#F8F5F0]/60 border border-[#E7E0D5] hover:border-[#C9A227] rounded-3xl p-6 transition-all duration-200 cursor-pointer shadow-xs hover:shadow-md flex flex-col justify-between space-y-4 group"
+              className="bg-[#FFFFFF] hover:bg-[#F8F5F0]/60 border border-[#E7E0D5] hover:border-[#E8B923] rounded-3xl p-6 transition-all duration-200 cursor-pointer shadow-xs hover:shadow-md flex flex-col justify-between space-y-4 group"
             >
               <div className="space-y-3.5">
                 {/* Status Badges */}
@@ -79,7 +79,7 @@ export const ActiveOutcomesGrid: React.FC<ActiveOutcomesGridProps> = ({
 
                 {/* Title & Description */}
                 <div>
-                  <h3 className="font-heading font-bold text-base sm:text-lg text-[#0F172A] group-hover:text-[#C9A227] transition-colors leading-snug line-clamp-2">
+                  <h3 className="font-heading font-bold text-base sm:text-lg text-[#0F172A] group-hover:text-[#E8B923] transition-colors leading-snug line-clamp-2">
                     {outcome.title}
                   </h3>
                   <p className="text-xs text-[#0F172A]/70 mt-1.5 line-clamp-2 leading-relaxed font-normal">

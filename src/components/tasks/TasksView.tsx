@@ -77,7 +77,7 @@ export const TasksView: React.FC<TasksViewProps> = ({
           <select
             value={filterAssignee}
             onChange={(e) => setFilterAssignee(e.target.value)}
-            className="h-11 px-4 text-xs sm:text-sm font-semibold bg-[#FFFFFF] border border-[#E7E0D5] rounded-xl text-[#0F172A] focus:outline-none focus:border-[#C9A227] cursor-pointer shadow-xs"
+            className="h-11 px-4 text-xs sm:text-sm font-semibold bg-[#FFFFFF] border border-[#E7E0D5] rounded-xl text-[#0F172A] focus:outline-none focus:border-[#E8B923] cursor-pointer shadow-xs"
           >
             <option value="all">Everyone</option>
             {users.map((u) => (
@@ -90,7 +90,7 @@ export const TasksView: React.FC<TasksViewProps> = ({
           <button
             id="open-create-task-btn"
             onClick={() => setShowCreateModal(true)}
-            className="h-11 flex items-center gap-2 px-5 text-xs sm:text-sm font-bold bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer whitespace-nowrap"
+            className="h-11 flex items-center gap-2 px-5 text-xs sm:text-sm font-bold bg-[#E8B923] hover:bg-[#D4A618] text-[#0F172A] rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer whitespace-nowrap"
           >
             <Plus size={18} />
             <span>New Task</span>
@@ -108,7 +108,7 @@ export const TasksView: React.FC<TasksViewProps> = ({
               <div
                 key={task.id}
                 id={`task-item-${task.id}`}
-                className="bg-[#FFFFFF] border border-[#E7E0D5] hover:border-[#C9A227]/70 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all"
+                className="bg-[#FFFFFF] border border-[#E7E0D5] hover:border-[#E8B923]/70 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all"
               >
                 <div className="flex items-start gap-4 flex-1">
                   <button
@@ -181,7 +181,7 @@ export const TasksView: React.FC<TasksViewProps> = ({
                       isDone
                         ? 'bg-[#2A9D8F]/15 text-[#2A9D8F] border-[#2A9D8F]/30'
                         : task.status === 'in_progress'
-                        ? 'bg-[#C9A227]/15 text-[#0F172A] border-[#C9A227]/30'
+                        ? 'bg-[#E8B923]/15 text-[#0F172A] border-[#E8B923]/30'
                         : 'bg-[#F8F5F0] text-[#0F172A] border-[#E7E0D5]'
                     }`}
                   >
@@ -197,7 +197,7 @@ export const TasksView: React.FC<TasksViewProps> = ({
         ) : (
           <div className="p-12 sm:p-16 bg-[#FFFFFF] rounded-3xl border border-[#E7E0D5] text-center space-y-5 shadow-xs">
             <div className="w-16 h-16 rounded-3xl bg-[#F8F5F0] border border-[#E7E0D5] text-[#0F172A] flex items-center justify-center mx-auto shadow-2xs">
-              <CheckSquare size={32} className="text-[#C9A227]" />
+              <CheckSquare size={32} className="text-[#E8B923]" />
             </div>
             <div className="space-y-1.5 max-w-md mx-auto">
               <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-[#0F172A]">
@@ -211,7 +211,7 @@ export const TasksView: React.FC<TasksViewProps> = ({
               <div className="pt-2">
                 <button
                   onClick={onOpenNewGoalModal}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] font-bold text-sm rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#E8B923] hover:bg-[#D4A618] text-[#0F172A] font-bold text-sm rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer"
                 >
                   <Sparkles size={16} />
                   <span>Give KIVO a Goal</span>
@@ -240,7 +240,7 @@ export const TasksView: React.FC<TasksViewProps> = ({
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="e.g. Test smart contract constructor arguments"
-                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#C9A227] focus:bg-[#FFFFFF] transition-all"
+                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#E8B923] focus:bg-[#FFFFFF] transition-all"
                 />
               </div>
 
@@ -253,7 +253,7 @@ export const TasksView: React.FC<TasksViewProps> = ({
                   value={newDesc}
                   onChange={(e) => setNewDesc(e.target.value)}
                   placeholder="Explain requirements clearly..."
-                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#C9A227] focus:bg-[#FFFFFF] transition-all"
+                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#E8B923] focus:bg-[#FFFFFF] transition-all"
                 />
               </div>
 
@@ -265,7 +265,7 @@ export const TasksView: React.FC<TasksViewProps> = ({
                   <select
                     value={newAssigneeId}
                     onChange={(e) => setNewAssigneeId(e.target.value)}
-                    className="w-full p-3 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-xs font-semibold text-[#0F172A] focus:outline-none focus:border-[#C9A227]"
+                    className="w-full p-3 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-xs font-semibold text-[#0F172A] focus:outline-none focus:border-[#E8B923]"
                   >
                     {users.map((u) => (
                       <option key={u.id} value={u.id}>
@@ -282,7 +282,7 @@ export const TasksView: React.FC<TasksViewProps> = ({
                   <select
                     value={newTool}
                     onChange={(e) => setNewTool(e.target.value)}
-                    className="w-full p-3 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-xs font-semibold text-[#0F172A] focus:outline-none focus:border-[#C9A227]"
+                    className="w-full p-3 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-xs font-semibold text-[#0F172A] focus:outline-none focus:border-[#E8B923]"
                   >
                     <option value="github">GitHub</option>
                     <option value="discord">Discord</option>
@@ -303,7 +303,7 @@ export const TasksView: React.FC<TasksViewProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-3 font-bold text-xs bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] rounded-xl cursor-pointer shadow-xs active:scale-95 transition-all"
+                  className="px-6 py-3 font-bold text-xs bg-[#E8B923] hover:bg-[#D4A618] text-[#0F172A] rounded-xl cursor-pointer shadow-xs active:scale-95 transition-all"
                 >
                   Create Task
                 </button>

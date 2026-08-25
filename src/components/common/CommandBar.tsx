@@ -50,11 +50,11 @@ export const CommandBar: React.FC<CommandBarProps> = ({
       <form
         id="kivo-command-form"
         onSubmit={handleSubmit}
-        className="relative flex flex-col sm:flex-row sm:items-center bg-[#FFFFFF] border-2 border-[#E7E0D5] rounded-2xl shadow-sm hover:border-[#C9A227]/60 transition-all p-2.5 focus-within:border-[#C9A227] focus-within:ring-4 focus-within:ring-[#C9A227]/15 gap-2 sm:gap-0"
+        className="relative flex flex-col sm:flex-row sm:items-center bg-[#FFFFFF] border-2 border-[#E7E0D5] rounded-2xl shadow-sm hover:border-[#E8B923]/60 transition-all p-2.5 focus-within:border-[#E8B923] focus-within:ring-4 focus-within:ring-[#E8B923]/15 gap-2 sm:gap-0"
       >
         <div className="flex items-center flex-1 min-w-0">
-          <div className="pl-3.5 pr-2.5 flex items-center text-[#C9A227] shrink-0">
-            <Compass size={26} className="text-[#C9A227]" />
+          <div className="pl-3.5 pr-2.5 flex items-center text-[#E8B923] shrink-0">
+            <Compass size={26} className="text-[#E8B923]" />
           </div>
           <input
             id="kivo-command-input"
@@ -74,7 +74,7 @@ export const CommandBar: React.FC<CommandBarProps> = ({
             id="kivo-command-submit-btn"
             type="submit"
             disabled={!inputVal.trim() || isLoading}
-            className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[52px] rounded-xl bg-[#C9A227] hover:bg-[#B8921F] disabled:bg-[#E7E0D5] text-[#0F172A] disabled:text-[#0F172A]/40 font-bold text-sm sm:text-base transition-all shadow-xs active:scale-95 cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
+            className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[52px] rounded-xl bg-[#E8B923] hover:bg-[#D4A618] disabled:bg-[#E7E0D5] text-[#0F172A] disabled:text-[#0F172A]/40 font-bold text-sm sm:text-base transition-all shadow-xs active:scale-95 cursor-pointer disabled:cursor-not-allowed whitespace-nowrap"
           >
             {isLoading ? (
               <>
@@ -101,7 +101,7 @@ export const CommandBar: React.FC<CommandBarProps> = ({
       {/* Quick Example Chips with active/tapped response */}
       <div className="flex items-center justify-center flex-wrap gap-2.5 pt-1 text-xs text-[#0F172A]/80">
         <span className="font-bold text-[#0F172A] flex items-center gap-1.5 shrink-0 mr-1">
-          <Sparkles size={14} className="text-[#C9A227]" /> Examples:
+          <Sparkles size={14} className="text-[#E8B923]" /> Examples:
         </span>
         {PRESET_OUTCOMES.map((preset) => {
           const isSelected = activeChip === preset || inputVal === preset;
@@ -113,7 +113,7 @@ export const CommandBar: React.FC<CommandBarProps> = ({
               className={`h-9 px-4 flex items-center justify-center rounded-full text-xs font-semibold transition-all duration-150 border active:scale-95 cursor-pointer whitespace-nowrap ${
                 isSelected
                   ? 'bg-[#0F172A] text-white border-[#0F172A] shadow-xs'
-                  : 'bg-[#FFFFFF] hover:bg-[#F8F5F0] hover:border-[#C9A227] text-[#0F172A] border-[#E7E0D5]'
+                  : 'bg-[#FFFFFF] hover:bg-[#F8F5F0] hover:border-[#E8B923] text-[#0F172A] border-[#E7E0D5]'
               }`}
             >
               {preset}

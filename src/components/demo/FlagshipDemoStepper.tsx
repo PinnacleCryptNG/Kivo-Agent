@@ -67,8 +67,8 @@ export const FlagshipDemoStepper: React.FC<FlagshipDemoStepperProps> = ({
       {/* Top Banner Row */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E7E0D5]">
         <div className="flex items-start sm:items-center gap-4">
-          <div className="w-11 h-11 rounded-2xl bg-[#0F172A] text-[#C9A227] flex items-center justify-center font-bold shrink-0 shadow-xs">
-            <Zap size={22} className="text-[#C9A227]" />
+          <div className="w-11 h-11 rounded-2xl bg-[#0F172A] text-[#E8B923] flex items-center justify-center font-bold shrink-0 shadow-xs">
+            <Zap size={22} className="text-[#E8B923]" />
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -103,7 +103,7 @@ export const FlagshipDemoStepper: React.FC<FlagshipDemoStepperProps> = ({
                 await onTriggerApprove();
                 handleFireConfetti();
               }}
-              className="flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] text-sm font-bold bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer text-center"
+              className="flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] text-sm font-bold bg-[#E8B923] hover:bg-[#D4A618] text-[#0F172A] rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer text-center"
             >
               <ShieldCheck size={18} className="shrink-0" />
               <span>Approve & Finish Goal</span>
@@ -133,7 +133,7 @@ export const FlagshipDemoStepper: React.FC<FlagshipDemoStepperProps> = ({
               onClick={() => onSelectStep(s.step)}
               className={`p-5 rounded-2xl transition-all cursor-pointer border flex flex-col justify-between min-h-[125px] h-full ${
                 isActive
-                  ? 'bg-[#FFFFFF] border-[#C9A227] ring-2 ring-[#C9A227]/25 shadow-md'
+                  ? 'bg-[#FFFFFF] border-[#E8B923] ring-2 ring-[#E8B923]/25 shadow-md'
                   : isDone
                   ? 'bg-[#F8F5F0]/70 border-[#E7E0D5] opacity-75 hover:opacity-100 hover:bg-[#FFFFFF]'
                   : 'bg-[#F8F5F0]/40 border-[#E7E0D5] opacity-50'
@@ -146,7 +146,7 @@ export const FlagshipDemoStepper: React.FC<FlagshipDemoStepperProps> = ({
                 {isDone ? (
                   <CheckCircle2 size={18} className="text-[#2A9D8F] shrink-0" />
                 ) : isActive ? (
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#C9A227] animate-ping shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#E8B923] animate-ping shrink-0" />
                 ) : (
                   <span className="w-2.5 h-2.5 rounded-full bg-[#E7E0D5] shrink-0" />
                 )}

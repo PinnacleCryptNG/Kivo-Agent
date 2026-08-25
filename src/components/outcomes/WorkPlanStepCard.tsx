@@ -102,7 +102,7 @@ export const WorkPlanStepCard: React.FC<WorkPlanStepCardProps> = ({
               <button
                 id={`why-step-btn-${step.id}`}
                 onClick={() => onOpenWhy(step)}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#C9A227] hover:underline cursor-pointer ml-auto sm:ml-0"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#E8B923] hover:underline cursor-pointer ml-auto sm:ml-0"
               >
                 <HelpCircle size={13} />
                 Why this step?
@@ -119,7 +119,7 @@ export const WorkPlanStepCard: React.FC<WorkPlanStepCardProps> = ({
               onClick={() => onInspectEvidence(step.evidence)}
               className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold bg-[#F8F5F0] hover:bg-[#E7E0D5] text-[#0F172A] border border-[#E7E0D5] rounded-xl transition-colors cursor-pointer active:scale-95 shadow-2xs"
             >
-              <FileCheck size={14} className="text-[#C9A227]" />
+              <FileCheck size={14} className="text-[#E8B923]" />
               Proof Receipt
             </button>
           )}
@@ -167,7 +167,7 @@ export const WorkPlanStepCard: React.FC<WorkPlanStepCardProps> = ({
           <div className="bg-[#F8F5F0] text-[#0F172A] font-mono text-xs p-3.5 rounded-xl space-y-1.5 border border-[#E7E0D5]">
             {step.logOutput.map((line, lIdx) => (
               <div key={lIdx} className="flex items-start gap-2">
-                <span className="text-[#C9A227] font-bold">›</span>
+                <span className="text-[#E8B923] font-bold">›</span>
                 <span>{line}</span>
               </div>
             ))}

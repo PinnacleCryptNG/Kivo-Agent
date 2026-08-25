@@ -43,7 +43,7 @@ export const NewOutcomeModal: React.FC<NewOutcomeModalProps> = ({
       >
         <div className="flex items-center justify-between px-6 sm:px-8 py-5 border-b border-[#E7E0D5] bg-[#F8F5F0]">
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-[#C9A227] text-[#0F172A] flex items-center justify-center font-bold shadow-xs">
+            <div className="w-11 h-11 rounded-2xl bg-[#E8B923] text-[#0F172A] flex items-center justify-center font-bold shadow-xs">
               <Compass size={22} className="text-[#0F172A]" />
             </div>
             <div>
@@ -75,7 +75,7 @@ export const NewOutcomeModal: React.FC<NewOutcomeModalProps> = ({
               value={outcomePrompt}
               onChange={(e) => setOutcomePrompt(e.target.value)}
               placeholder="e.g. Prepare our team, documentation, and community for the upgrade launch next Tuesday..."
-              className="w-full p-4 bg-[#F8F5F0] border border-[#E7E0D5] rounded-2xl text-base font-medium text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#C9A227] focus:bg-[#FFFFFF] transition-all"
+              className="w-full p-4 bg-[#F8F5F0] border border-[#E7E0D5] rounded-2xl text-base font-medium text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#E8B923] focus:bg-[#FFFFFF] transition-all"
             />
             <p className="text-xs text-[#0F172A]/60 mt-1.5">
               Say the goal naturally. KIVO decomposes steps and checks dependencies.
@@ -90,7 +90,7 @@ export const NewOutcomeModal: React.FC<NewOutcomeModalProps> = ({
               <select
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
-                className="w-full p-3 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-xs font-bold text-[#0F172A] focus:outline-none focus:border-[#C9A227]"
+                className="w-full p-3 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-xs font-bold text-[#0F172A] focus:outline-none focus:border-[#E8B923]"
               >
                 <option value="urgent">Urgent</option>
                 <option value="high">High</option>
@@ -108,7 +108,7 @@ export const NewOutcomeModal: React.FC<NewOutcomeModalProps> = ({
                 value={deadline}
                 onChange={(e) => setDeadline(e.target.value)}
                 placeholder="e.g. Friday, 4:00 PM"
-                className="w-full p-3 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-xs font-semibold text-[#0F172A] focus:outline-none focus:border-[#C9A227]"
+                className="w-full p-3 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-xs font-semibold text-[#0F172A] focus:outline-none focus:border-[#E8B923]"
               />
             </div>
           </div>
@@ -124,7 +124,7 @@ export const NewOutcomeModal: React.FC<NewOutcomeModalProps> = ({
             <button
               type="submit"
               disabled={!isPromptValid || isLoading}
-              className="flex items-center gap-2 px-6 py-3 font-bold text-sm bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] rounded-xl transition-all shadow-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer active:scale-95"
+              className="flex items-center gap-2 px-6 py-3 font-bold text-sm bg-[#E8B923] hover:bg-[#D4A618] text-[#0F172A] rounded-xl transition-all shadow-xs disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer active:scale-95"
             >
               {isLoading ? (
                 <>

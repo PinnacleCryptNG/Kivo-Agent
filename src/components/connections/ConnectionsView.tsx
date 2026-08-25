@@ -48,7 +48,7 @@ export const ConnectionsView: React.FC<ConnectionsViewProps> = ({
           <div
             key={conn.id}
             id={`connection-card-${conn.id}`}
-            className="bg-[#FFFFFF] border border-[#E7E0D5] hover:border-[#C9A227]/70 rounded-3xl p-6 sm:p-7 shadow-xs space-y-5 flex flex-col justify-between transition-all"
+            className="bg-[#FFFFFF] border border-[#E7E0D5] hover:border-[#E8B923]/70 rounded-3xl p-6 sm:p-7 shadow-xs space-y-5 flex flex-col justify-between transition-all"
           >
             <div className="space-y-4">
               <div className="flex items-start justify-between gap-3">
@@ -136,7 +136,7 @@ export const ConnectionsView: React.FC<ConnectionsViewProps> = ({
                       }
                       className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer active:scale-95 ${
                         conn.permissions.publishWithoutApproval
-                          ? 'bg-[#C9A227]/20 text-[#0F172A] border border-[#C9A227]'
+                          ? 'bg-[#E8B923]/20 text-[#0F172A] border border-[#E8B923]'
                           : 'bg-[#C45C26]/15 text-[#C45C26] border border-[#C45C26]/30'
                       }`}
                     >

@@ -27,8 +27,8 @@ export const DailyBriefCard: React.FC<DailyBriefCardProps> = ({
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#E7E0D5]">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-[#C9A227]/15 text-[#0F172A] flex items-center justify-center font-bold shrink-0">
-            <Sun size={22} className="text-[#C9A227]" />
+          <div className="w-11 h-11 rounded-2xl bg-[#E8B923]/15 text-[#0F172A] flex items-center justify-center font-bold shrink-0">
+            <Sun size={22} className="text-[#E8B923]" />
           </div>
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-[#0F172A]/50">
@@ -79,18 +79,18 @@ export const DailyBriefCard: React.FC<DailyBriefCardProps> = ({
         {/* Needs Work Column */}
         <div className="p-4.5 rounded-2xl bg-[#F8F5F0] border border-[#E7E0D5] space-y-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase text-[#C9A227]">
-              <AlertCircle size={16} className="text-[#C9A227]" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase text-[#0F172A]">
+              <AlertCircle size={16} className="text-[#E8B923]" />
               <span>In Progress ({brief.readinessScore.needsWorkCount})</span>
             </div>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C9A227]/20 text-[#0F172A]">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E8B923]/20 text-[#0F172A]">
               Active
             </span>
           </div>
           <ul className="space-y-1.5 text-xs text-[#0F172A]/80">
             {brief.readinessScore.needsWorkItems?.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2">
-                <span className="text-[#C9A227] font-bold shrink-0">•</span>
+                <span className="text-[#E8B923] font-bold shrink-0">•</span>
                 <span>{item}</span>
               </li>
             ))}

@@ -39,7 +39,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
             <div
               key={log.id}
               id={`activity-log-${log.id}`}
-              className="bg-[#FFFFFF] border border-[#E7E0D5] rounded-2xl p-4 sm:p-5 shadow-xs hover:border-[#C9A227]/60 transition-all flex flex-col sm:flex-row sm:items-start justify-between gap-4"
+              className="bg-[#FFFFFF] border border-[#E7E0D5] rounded-2xl p-4 sm:p-5 shadow-xs hover:border-[#E8B923]/60 transition-all flex flex-col sm:flex-row sm:items-start justify-between gap-4"
             >
               <div className="flex items-start gap-3.5 flex-1">
                 {/* Time & Status indicator */}
@@ -88,7 +88,7 @@ export const RecentActivityFeed: React.FC<RecentActivityFeedProps> = ({
                     onClick={() => onOpenEvidence(log.evidenceId!)}
                     className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold bg-[#F8F5F0] hover:bg-[#E7E0D5] text-[#0F172A] rounded-xl border border-[#E7E0D5] transition-colors cursor-pointer active:scale-95 shadow-2xs"
                   >
-                    <FileCheck size={14} className="text-[#C9A227]" />
+                    <FileCheck size={14} className="text-[#E8B923]" />
                     <span>Proof Receipt</span>
                   </button>
                 </div>

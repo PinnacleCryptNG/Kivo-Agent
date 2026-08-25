@@ -110,7 +110,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
         );
       case 'decision':
         return (
-          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#C9A227]/20 text-[#0F172A] border border-[#C9A227]/30 flex items-center gap-1 font-bold">
+          <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#E8B923]/20 text-[#0F172A] border border-[#E8B923]/30 flex items-center gap-1 font-bold">
             <BookOpen size={11} /> Decision
           </span>
         );
@@ -148,7 +148,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
         <button
           id="open-add-memory-btn"
           onClick={() => setShowAddModal(true)}
-          className="h-11 flex items-center gap-2 px-5 text-xs sm:text-sm font-bold bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer self-start sm:self-auto"
+          className="h-11 flex items-center gap-2 px-5 text-xs sm:text-sm font-bold bg-[#E8B923] hover:bg-[#D4A618] text-[#0F172A] rounded-xl transition-all shadow-xs active:scale-95 cursor-pointer self-start sm:self-auto"
         >
           <Plus size={18} />
           <span>Add Rule or Fact</span>
@@ -159,13 +159,13 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
       <div className="bg-[#FFFFFF] border border-[#E7E0D5] rounded-2xl p-4 shadow-xs">
         <form onSubmit={handleQuickAdd} className="flex flex-col sm:flex-row items-center gap-3">
           <div className="flex items-center gap-2.5 flex-1 w-full">
-            <Compass size={20} className="text-[#C9A227] shrink-0" />
+            <Compass size={20} className="text-[#E8B923] shrink-0" />
             <input
               type="text"
               value={quickTitle}
               onChange={(e) => setQuickTitle(e.target.value)}
               placeholder="Quick add a rule or fact (e.g. 'All external tweets need Maya approval')..."
-              className="w-full bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#C9A227] focus:bg-[#FFFFFF] transition-all"
+              className="w-full bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#E8B923] focus:bg-[#FFFFFF] transition-all"
             />
           </div>
           <button
@@ -206,7 +206,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search rules & facts..."
-            className="w-full pl-9 pr-3.5 py-2.5 bg-[#FFFFFF] border border-[#E7E0D5] rounded-xl text-xs text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#C9A227]"
+            className="w-full pl-9 pr-3.5 py-2.5 bg-[#FFFFFF] border border-[#E7E0D5] rounded-xl text-xs text-[#0F172A] placeholder-[#0F172A]/40 focus:outline-none focus:border-[#E8B923]"
           />
         </div>
       </div>
@@ -226,7 +226,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
             <div
               key={item.id}
               id={`memory-card-${item.id}`}
-              className="bg-[#FFFFFF] border border-[#E7E0D5] hover:border-[#C9A227]/70 rounded-3xl p-6 shadow-xs space-y-3.5 flex flex-col justify-between transition-all group"
+              className="bg-[#FFFFFF] border border-[#E7E0D5] hover:border-[#E8B923]/70 rounded-3xl p-6 shadow-xs space-y-3.5 flex flex-col justify-between transition-all group"
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
@@ -285,7 +285,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                 <select
                   value={newCategory}
                   onChange={(e) => setNewCategory(e.target.value as any)}
-                  className="w-full p-3 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-xs font-semibold text-[#0F172A] focus:outline-none focus:border-[#C9A227]"
+                  className="w-full p-3 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-xs font-semibold text-[#0F172A] focus:outline-none focus:border-[#E8B923]"
                 >
                   <option value="rule">Security / Approval Rule</option>
                   <option value="fact">Team Responsibility Fact</option>
@@ -304,7 +304,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="e.g. Public announcements must be approved by Maya"
-                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#C9A227] focus:bg-[#FFFFFF] transition-all"
+                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#E8B923] focus:bg-[#FFFFFF] transition-all"
                 />
               </div>
 
@@ -318,7 +318,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                   value={newDetail}
                   onChange={(e) => setNewDetail(e.target.value)}
                   placeholder="Explain what KIVO should know or enforce..."
-                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#C9A227] focus:bg-[#FFFFFF] transition-all"
+                  className="w-full p-3.5 bg-[#F8F5F0] border border-[#E7E0D5] rounded-xl text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#E8B923] focus:bg-[#FFFFFF] transition-all"
                 />
               </div>
 
@@ -333,7 +333,7 @@ export const MemoryView: React.FC<MemoryViewProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-6 py-3 font-bold text-xs bg-[#C9A227] hover:bg-[#B8921F] text-[#0F172A] rounded-xl shadow-xs cursor-pointer disabled:opacity-50 active:scale-95 transition-all"
+                  className="px-6 py-3 font-bold text-xs bg-[#E8B923] hover:bg-[#D4A618] text-[#0F172A] rounded-xl shadow-xs cursor-pointer disabled:opacity-50 active:scale-95 transition-all"
                 >
                   Save to Memory
                 </button>

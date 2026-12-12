@@ -31,6 +31,7 @@ import { ConnectionsView } from './components/connections/ConnectionsView';
 import { EvidenceModal } from './components/common/EvidenceModal';
 import { WhyDialog } from './components/common/WhyDialog';
 import { NewOutcomeModal } from './components/outcomes/NewOutcomeModal';
+import { AskAomiPanel } from './components/aomi/AskAomiPanel';
 import {
   Check,
   AlertTriangle,
@@ -69,6 +70,7 @@ export default function App() {
   const [isRunningAutonomous, setIsRunningAutonomous] = useState(false);
   const [demoStepIndex, setDemoStepIndex] = useState(4);
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const [aomiOpen, setAomiOpen] = useState(true);
 
   const addToast = (message: string, type: 'success' | 'info' | 'error' = 'success') => {
     const id = `toast-${Date.now()}-${Math.random().toString(36).substr(2, 4)}`;
@@ -342,9 +344,9 @@ export default function App() {
     outcomes.find((o) => o.id === 'outcome-launch')?.progress || 82;
 
   return (
-    <div id="kivo-app-root" className="min-h-screen bg-[#F8F5F0] text-[#0F172A] flex flex-col antialiased">
+    <div id="kivo-app-root" className="min-h-screen bg-[#F8F5F0] text-[#0F172A] flex flex-col antialiased overflow-x-hidden">
       {/* Toast Notification Container */}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4">
+      <div className="fixed bottom-5 left-4 right-4 z-[70] flex flex-col gap-2 pointer-events-none sm:left-auto sm:right-5 sm:w-full sm:max-w-sm">
         {toasts.map((t) => (
           <div
             key={t.id}
@@ -388,8 +390,12 @@ export default function App() {
         onOpenAuth={handleOpenAuth}
         onSwitchUser={handleLogin}
         onLogout={handleLogout}
+        aomiOpen={aomiOpen}
+        onToggleAomi={() => setAomiOpen((open) => !open)}
       />
 
+      <div className="flex flex-1 min-w-0 w-full items-stretch">
+      <div className="flex min-w-0 flex-1 flex-col">
       {/* Main Content Area */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
         {/* VIEW ROUTING */}
@@ -636,6 +642,9 @@ export default function App() {
           </div>
         </footer>
       )}
+      </div>
+      <AskAomiPanel open={aomiOpen} onClose={() => setAomiOpen(false)} />
+      </div>
     </div>
   );
 }

@@ -60,14 +60,14 @@ export const DailyBriefCard: React.FC<DailyBriefCardProps> = ({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-bold uppercase text-[#2A9D8F]">
               <CheckCircle2 size={16} className="text-[#2A9D8F]" />
-              <span>Ready ({brief.readinessScore.readyCount})</span>
+              <span>Ready ({brief.readinessScore?.readyCount ?? 0})</span>
             </div>
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#2A9D8F]/15 text-[#2A9D8F]">
               Done
             </span>
           </div>
           <ul className="space-y-1.5 text-xs text-[#0F172A]/80">
-            {brief.readinessScore.readyItems?.map((item, idx) => (
+            {brief.readinessScore?.readyItems?.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2">
                 <span className="text-[#2A9D8F] font-bold shrink-0">✓</span>
                 <span>{item}</span>
@@ -81,14 +81,14 @@ export const DailyBriefCard: React.FC<DailyBriefCardProps> = ({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-bold uppercase text-[#0F172A]">
               <AlertCircle size={16} className="text-[#E8B923]" />
-              <span>In Progress ({brief.readinessScore.needsWorkCount})</span>
+              <span>In Progress ({brief.readinessScore?.needsWorkCount ?? 0})</span>
             </div>
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#E8B923]/20 text-[#0F172A]">
               Active
             </span>
           </div>
           <ul className="space-y-1.5 text-xs text-[#0F172A]/80">
-            {brief.readinessScore.needsWorkItems?.map((item, idx) => (
+            {brief.readinessScore?.needsWorkItems?.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2">
                 <span className="text-[#E8B923] font-bold shrink-0">•</span>
                 <span>{item}</span>
@@ -102,14 +102,14 @@ export const DailyBriefCard: React.FC<DailyBriefCardProps> = ({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-bold uppercase text-[#C45C26]">
               <ShieldAlert size={16} className="text-[#C45C26]" />
-              <span>Waiting on You ({brief.readinessScore.waitingCount})</span>
+              <span>Waiting on You ({brief.readinessScore?.waitingCount ?? 0})</span>
             </div>
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#C45C26]/15 text-[#C45C26]">
               Action
             </span>
           </div>
           <ul className="space-y-1.5 text-xs text-[#0F172A]/80">
-            {brief.readinessScore.waitingItems?.map((item, idx) => (
+            {brief.readinessScore?.waitingItems?.map((item, idx) => (
               <li key={idx} className="flex items-start gap-2">
                 <span className="text-[#C45C26] font-bold shrink-0">!</span>
                 <span>{item}</span>

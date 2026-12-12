@@ -7,6 +7,7 @@ import {
   UserPlus,
   LogOut,
   Check,
+  MessageSquare,
 } from 'lucide-react';
 import { User } from '../../types';
 
@@ -30,6 +31,8 @@ interface NavbarProps {
   onOpenAuth: (mode: 'signin' | 'signup') => void;
   onSwitchUser?: (user: User) => void;
   onLogout?: () => void;
+  aomiOpen?: boolean;
+  onToggleAomi?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -42,6 +45,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAuth,
   onSwitchUser,
   onLogout,
+  aomiOpen = false,
+  onToggleAomi,
 }) => {
   const [showAuthDropdown, setShowAuthDropdown] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -174,7 +179,22 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Right Action & Avatar */}
-          <div className="flex items-center gap-4 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <button
+              id="nav-ask-aomi-btn"
+              type="button"
+              aria-pressed={aomiOpen}
+              onClick={onToggleAomi}
+              className={`h-11 flex items-center gap-2 px-3 sm:px-4 text-sm font-bold rounded-xl border transition-colors cursor-pointer ${
+                aomiOpen
+                  ? 'bg-[#0F172A] text-white border-[#0F172A]'
+                  : 'bg-white text-[#0F172A] border-[#E7E0D5] hover:border-[#E8B923] hover:bg-[#F8F5F0]'
+              }`}
+              title="Ask Aomi"
+            >
+              <MessageSquare size={16} className={aomiOpen ? 'text-[#E8B923]' : 'text-[#0F172A]/70'} />
+              <span className="hidden md:inline">Ask Aomi</span>
+            </button>
             <button
               id="nav-new-outcome-btn"
               onClick={onOpenNewOutcome}

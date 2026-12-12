@@ -194,4 +194,14 @@ export interface DailyBrief {
     tool: string;
   };
   recentlyCompleted: string[];
+  executiveSummary?: string;
+  pendingApprovalCount?: number;
+  readinessScore?: {
+    readyCount: number;
+    needsWorkCount: number;
+    waitingCount: number;
+    readyItems?: string[];
+    needsWorkItems?: string[];
+    waitingItems?: string[];
+  };
 }
